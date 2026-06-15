@@ -129,9 +129,9 @@ const WorkoutBuilder = forwardRef<WorkoutBuilderHandle, WorkoutBuilderProps>(
           setProgramName(workout.program || '');
           setWorkoutType(workout.workout_type || '');
           setNotes(workout.notes || '');
-          setDeloadCycle(workout.deload_cycle || 4);
-          setCycleWeeks(workout.cycle_weeks || 1);
-          setProgrammedDeloads(workout.programmed_deloads || []);
+          setDeloadCycle(workout.deload_cycle ?? 4);
+          setCycleWeeks(workout.cycle_weeks ?? 1);
+          setProgrammedDeloads(workout.programmed_deloads ?? []);
 
           if (workout.exercises && workout.exercises.length > 0) {
             const sortedExercises = [...workout.exercises].sort(
@@ -242,30 +242,12 @@ const WorkoutBuilder = forwardRef<WorkoutBuilderHandle, WorkoutBuilderProps>(
     const updateCycleWeeks = useCallback(
       (newWeeks: number) => {
         setExercises((prev) =>
-          prev.map((ex) => {
-            const baselineSets = ex.setBlocks.filter((b) => (b.cycleWeek ?? 1) === 1);
-            if (baselineSets.length === 0) return ex;
-
-            let updatedSets = [...ex.setBlocks];
-            updatedSets = updatedSets.map((s) => (!s.cycleWeek ? { ...s, cycleWeek: 1 } : s));
-
-            for (let w = 2; w <= newWeeks; w++) {
-              const weekSetsExist = updatedSets.some((s) => s.cycleWeek === w);
-              if (!weekSetsExist) {
-                const copiedSets = baselineSets.map((b) => ({
-                  ...b,
-                  id: Math.random().toString(),
-                  cycleWeek: w,
-                }));
-                updatedSets.push(...copiedSets);
-              }
-            }
-
-            return {
-              ...ex,
-              setBlocks: updatedSets.filter((s) => (s.cycleWeek ?? 1) <= newWeeks),
-            };
-          }),
+          prev.map((ex) => ({
+            ...ex,
+            setBlocks: ex.setBlocks
+              .map((s) => (!s.cycleWeek ? { ...s, cycleWeek: 1 } : s))
+              .filter((s) => (s.cycleWeek ?? 1) <= newWeeks),
+          })),
         );
 
         setCycleWeeks(newWeeks);
@@ -459,7 +441,7 @@ const WorkoutBuilder = forwardRef<WorkoutBuilderHandle, WorkoutBuilderProps>(
             p_exercises: formattedExercises,
             p_deload_cycle: deloadCycle,
             p_cycle_weeks: cycleWeeks,
-            p_programmed_deloads: programmedDeloads.length > 0 ? programmedDeloads : null,
+            p_programmed_deloads: programmedDeloads,
           });
 
           if (error) throw error;
@@ -482,7 +464,7 @@ const WorkoutBuilder = forwardRef<WorkoutBuilderHandle, WorkoutBuilderProps>(
             p_progression_percentage: '0',
             p_deload_cycle: deloadCycle,
             p_cycle_weeks: cycleWeeks,
-            p_programmed_deloads: programmedDeloads.length > 0 ? programmedDeloads : null,
+            p_programmed_deloads: programmedDeloads,
             p_exercises: formattedExercises,
             p_managed_by_coach: mode === 'client',
             p_source_template_id: null,

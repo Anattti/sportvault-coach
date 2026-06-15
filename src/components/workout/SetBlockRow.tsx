@@ -1,12 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { SetBlock } from '@/lib/types/workout';
 import { X, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import StepperNumberInput from '@/components/workout/StepperNumberInput';
 
 interface Props {
   block: SetBlock;
@@ -23,31 +23,9 @@ function FieldLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-const inputClassName =
-  'h-10 rounded-lg border border-white/10 bg-white/[0.06] text-center font-bold transition-colors hover:border-white/20 focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary';
-
-const mobileInputClassName =
-  'h-11 border border-white/10 bg-white/[0.06] text-center font-bold transition-colors hover:border-white/20 focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary';
-
 export default function SetBlockRow({ block, index, updateBlock, removeBlock }: Props) {
   const hasNotes = Boolean(block.notes?.trim());
   const [notesVisible, setNotesVisible] = useState(hasNotes);
-
-  const handleNumericInput = (field: keyof SetBlock, value: string, isInteger: boolean) => {
-    let sanitized = value.replace(',', '.');
-
-    if (isInteger) {
-      sanitized = sanitized.replace(/[^0-9]/g, '');
-    } else {
-      sanitized = sanitized.replace(/[^0-9.]/g, '');
-      const parts = sanitized.split('.');
-      if (parts.length > 2) {
-        sanitized = parts[0] + '.' + parts.slice(1).join('');
-      }
-    }
-
-    updateBlock(block.id, field, sanitized);
-  };
 
   const tabBase = index * 10;
   const targetUnit =
@@ -103,47 +81,55 @@ export default function SetBlockRow({ block, index, updateBlock, removeBlock }: 
         <div className="grid grid-cols-2 gap-3">
           <div>
             <FieldLabel>Paino ({block.isBodyweight ? 'BW' : 'kg'})</FieldLabel>
-            <Input
+            <StepperNumberInput
+              variant="mobile"
               value={block.weight}
-              onChange={(e) => handleNumericInput('weight', e.target.value, false)}
-              inputMode="decimal"
-              placeholder="-"
+              onValueChange={(v) => updateBlock(block.id, 'weight', v)}
+              step={2.5}
+              min={0}
               disabled={block.isBodyweight}
               tabIndex={tabBase + 1}
-              className={cn(mobileInputClassName, block.isBodyweight && 'opacity-50')}
+              placeholder="-"
             />
           </div>
           <div>
             <FieldLabel>Tavoite ({targetUnit})</FieldLabel>
-            <Input
+            <StepperNumberInput
+              variant="mobile"
               value={block.reps}
-              onChange={(e) => handleNumericInput('reps', e.target.value, true)}
-              inputMode="numeric"
-              placeholder="-"
+              onValueChange={(v) => updateBlock(block.id, 'reps', v)}
+              step={1}
+              min={0}
+              isInteger
               tabIndex={tabBase + 2}
-              className={mobileInputClassName}
+              placeholder="-"
             />
           </div>
           <div>
             <FieldLabel>Tauko (s)</FieldLabel>
-            <Input
+            <StepperNumberInput
+              variant="mobile"
               value={block.restTime}
-              onChange={(e) => handleNumericInput('restTime', e.target.value, true)}
-              inputMode="numeric"
-              placeholder="60"
+              onValueChange={(v) => updateBlock(block.id, 'restTime', v)}
+              step={15}
+              min={0}
+              isInteger
+              defaultStart={60}
               tabIndex={tabBase + 3}
-              className={mobileInputClassName}
+              placeholder="60"
             />
           </div>
           <div>
             <FieldLabel>RPE</FieldLabel>
-            <Input
+            <StepperNumberInput
+              variant="mobile"
               value={block.targetRpe || ''}
-              onChange={(e) => handleNumericInput('targetRpe', e.target.value, false)}
-              inputMode="decimal"
-              placeholder="-"
+              onValueChange={(v) => updateBlock(block.id, 'targetRpe', v)}
+              step={0.5}
+              min={1}
+              max={10}
               tabIndex={tabBase + 4}
-              className={mobileInputClassName}
+              placeholder="-"
             />
           </div>
         </div>
@@ -156,62 +142,58 @@ export default function SetBlockRow({ block, index, updateBlock, removeBlock }: 
           <div className="w-8 text-center text-sm font-bold text-white/60">{index + 1}</div>
 
           <div className="grid flex-1 grid-cols-4 gap-2">
-            <div className="relative min-w-[80px]">
-              <Input
-                value={block.weight}
-                onChange={(e) => handleNumericInput('weight', e.target.value, false)}
-                inputMode="decimal"
-                placeholder="-"
-                disabled={block.isBodyweight}
-                tabIndex={tabBase + 1}
-                className={cn(inputClassName, block.isBodyweight && 'opacity-50')}
-              />
-              <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase text-white/40">
-                {block.isBodyweight ? 'BW' : 'kg'}
-              </span>
-            </div>
+            <StepperNumberInput
+              variant="desktop"
+              className="min-w-[80px]"
+              value={block.weight}
+              onValueChange={(v) => updateBlock(block.id, 'weight', v)}
+              step={2.5}
+              min={0}
+              unit={block.isBodyweight ? 'BW' : 'kg'}
+              disabled={block.isBodyweight}
+              tabIndex={tabBase + 1}
+              placeholder="-"
+            />
 
-            <div className="relative min-w-[70px]">
-              <Input
-                value={block.reps}
-                onChange={(e) => handleNumericInput('reps', e.target.value, true)}
-                inputMode="numeric"
-                placeholder="-"
-                tabIndex={tabBase + 2}
-                className={inputClassName}
-              />
-              <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase text-white/40">
-                {targetUnit}
-              </span>
-            </div>
+            <StepperNumberInput
+              variant="desktop"
+              className="min-w-[70px]"
+              value={block.reps}
+              onValueChange={(v) => updateBlock(block.id, 'reps', v)}
+              step={1}
+              min={0}
+              isInteger
+              unit={targetUnit}
+              tabIndex={tabBase + 2}
+              placeholder="-"
+            />
 
-            <div className="relative min-w-[60px]">
-              <Input
-                value={block.restTime}
-                onChange={(e) => handleNumericInput('restTime', e.target.value, true)}
-                inputMode="numeric"
-                placeholder="60"
-                tabIndex={tabBase + 3}
-                className={inputClassName}
-              />
-              <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase text-white/40">
-                s
-              </span>
-            </div>
+            <StepperNumberInput
+              variant="desktop"
+              className="min-w-[60px]"
+              value={block.restTime}
+              onValueChange={(v) => updateBlock(block.id, 'restTime', v)}
+              step={15}
+              min={0}
+              isInteger
+              unit="s"
+              defaultStart={60}
+              tabIndex={tabBase + 3}
+              placeholder="60"
+            />
 
-            <div className="relative min-w-[60px]">
-              <Input
-                value={block.targetRpe || ''}
-                onChange={(e) => handleNumericInput('targetRpe', e.target.value, false)}
-                inputMode="decimal"
-                placeholder="-"
-                tabIndex={tabBase + 4}
-                className={inputClassName}
-              />
-              <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase text-white/40">
-                RPE
-              </span>
-            </div>
+            <StepperNumberInput
+              variant="desktop"
+              className="min-w-[60px]"
+              value={block.targetRpe || ''}
+              onValueChange={(v) => updateBlock(block.id, 'targetRpe', v)}
+              step={0.5}
+              min={1}
+              max={10}
+              unit="RPE"
+              tabIndex={tabBase + 4}
+              placeholder="-"
+            />
           </div>
 
           <div className="flex w-16 items-center justify-end gap-1 opacity-0 transition-opacity group-hover:opacity-100">

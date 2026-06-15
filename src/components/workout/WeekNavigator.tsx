@@ -1,10 +1,30 @@
 'use client';
 
-import { BatteryLow, CheckCircle2, Copy, Layers, LayoutList } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { BatteryLow, CheckCircle2, Copy, Layers, LayoutList, Pin, PinOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { WeekViewMode } from '@/lib/types/workout';
 import CopyWeekDialog from '@/components/workout/CopyWeekDialog';
+
+const WEEK_NAV_PINNED_KEY = 'sportvault-coach-week-nav-pinned';
+
+function readWeekNavPinnedPreference(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return localStorage.getItem(WEEK_NAV_PINNED_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function persistWeekNavPinned(pinned: boolean) {
+  try {
+    localStorage.setItem(WEEK_NAV_PINNED_KEY, String(pinned));
+  } catch {
+    // ignore
+  }
+}
 
 interface Props {
   cycleWeeks: number;
@@ -35,6 +55,12 @@ export default function WeekNavigator({
   completedWeekCounts,
   onCopyWeek,
 }: Props) {
+  const [pinned, setPinned] = useState(false);
+
+  useEffect(() => {
+    setPinned(readWeekNavPinnedPreference());
+  }, []);
+
   if (cycleWeeks <= 1) return null;
 
   const toggleDeload = (week: number) => {
@@ -48,7 +74,12 @@ export default function WeekNavigator({
   const activeWeekIsDeload = programmedDeloads.includes(activeCycleWeek);
 
   return (
-    <div className="z-0 space-y-3 rounded-2xl border border-white/10 bg-background/95 p-3 backdrop-blur-sm md:p-4 lg:sticky lg:top-0 lg:z-10">
+    <div
+      className={cn(
+        'z-0 space-y-3 rounded-2xl border border-white/10 bg-background/95 p-3 backdrop-blur-sm md:p-4',
+        pinned && 'lg:sticky lg:-top-6 lg:z-10 xl:-top-8',
+      )}
+    >
       {/* Viikot — aina oma rivi, ei päällekkäisyyksiä */}
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {Array.from({ length: cycleWeeks }).map((_, i) => {
@@ -184,6 +215,27 @@ export default function WeekNavigator({
             </Button>
           }
         />
+
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          onClick={() =>
+            setPinned((current) => {
+              const next = !current;
+              persistWeekNavPinned(next);
+              return next;
+            })
+          }
+          className={cn(
+            'ml-auto hidden min-h-[36px] min-w-[36px] border-white/10 bg-white/[0.03] text-muted-foreground hover:text-foreground lg:inline-flex',
+            pinned && 'border-primary/30 bg-primary/10 text-primary',
+          )}
+          title={pinned ? 'Irrota viikko-palkki' : 'Kiinnitä viikko-palkki'}
+          aria-pressed={pinned}
+        >
+          {pinned ? <PinOff className="h-3.5 w-3.5" /> : <Pin className="h-3.5 w-3.5" />}
+        </Button>
       </div>
 
       <div className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
