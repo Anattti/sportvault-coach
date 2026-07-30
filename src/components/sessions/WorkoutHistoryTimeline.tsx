@@ -23,6 +23,8 @@ import { formatSessionDateTimeFi } from '@/lib/dates/fi';
 import { primaryActiveClassName } from '@/config/navigation';
 import RpeBadge from '@/components/sessions/RpeBadge';
 import SessionNoteIcons from '@/components/sessions/SessionNoteIcons';
+import { StatusChip } from '@/components/ui/status-chip';
+import { MetricCell } from '@/components/ui/metric-cell';
 import { WorkoutExerciseHistory, WorkoutExerciseSetRow, WorkoutHistoryData } from '@/types';
 import { cn } from '@/lib/utils';
 
@@ -101,7 +103,9 @@ function WeekBadge({
   if (!label) return <span className="text-muted-foreground/50">—</span>;
 
   return (
-    <span
+    <StatusChip
+      variant={isDeload ? 'warning' : 'info'}
+      size="sm"
       title={
         row.cycleWeekInferred && row.storedCycleWeek != null
           ? `Päätelty viikko (tallennettu ${formatCycleWeekLabel(row.storedCycleWeek, row.cycleWeeks) ?? row.storedCycleWeek})`
@@ -109,23 +113,20 @@ function WeekBadge({
             ? 'Deload-viikko'
             : undefined
       }
-      className={cn(
-        'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold tabular-nums',
-        isDeload
-          ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
-          : row.cycleWeekInferred
-            ? 'border-primary/25 bg-primary/10 text-primary'
-            : 'border-cyan-500/20 bg-cyan-500/10 text-cyan-200',
-      )}
+      icon={
+        isDeload ? (
+          <BatteryLow className="h-3 w-3 shrink-0" aria-hidden="true" />
+        ) : undefined
+      }
+      className={row.cycleWeekInferred ? 'border-dashed' : undefined}
     >
-      {isDeload && <BatteryLow className="h-3 w-3 shrink-0" aria-hidden="true" />}
       {label}
       {row.cycleWeekInferred && (
-        <span className="text-[9px] opacity-70" aria-hidden="true">
+        <span className="text-[11px] opacity-70" aria-hidden="true">
           *
         </span>
       )}
-    </span>
+    </StatusChip>
   );
 }
 
@@ -136,43 +137,42 @@ function WeightChangeChip({ percent }: { percent: number | null }) {
   const Icon = isUp ? TrendingUp : TrendingDown;
 
   return (
-    <span
-      className={cn(
-        'ml-1.5 inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold tabular-nums',
-        isUp ? 'bg-primary/10 text-primary' : 'bg-orange-500/10 text-orange-300',
-      )}
+    <StatusChip
+      variant={isUp ? 'positive' : 'warning'}
+      size="sm"
+      className="ml-1.5"
+      icon={<Icon className="h-3 w-3" aria-hidden="true" />}
     >
-      <Icon className="mr-0.5 h-3 w-3" />
       {isUp ? '+' : ''}
       {percent} %
-    </span>
+    </StatusChip>
   );
 }
 
 function TableLegend({ showInferredNote }: { showInferredNote: boolean }) {
   return (
-    <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-white/8 bg-white/[0.02] px-4 py-2.5 text-[10px] text-muted-foreground">
+    <div className="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line-subtle bg-surface-1 px-4 py-2.5 text-[11px] text-muted-strong">
       <span className="inline-flex items-center gap-1.5">
-        <span className="h-3 w-1 rounded-full bg-primary/60" aria-hidden="true" />
+        <span className="h-3 w-[3px] rounded-full bg-info/60" aria-hidden="true" />
         Uusi treeni
       </span>
       <span className="inline-flex items-center gap-1.5">
-        <span className="inline-flex h-4 items-center rounded border border-cyan-500/20 bg-cyan-500/10 px-1 text-[9px] font-semibold text-cyan-200">
+        <StatusChip variant="info" size="sm">
           2/4
-        </span>
+        </StatusChip>
         Viikko
       </span>
       <span className="inline-flex items-center gap-1.5">
-        <Trophy className="h-3 w-3 text-primary" aria-hidden="true" />
+        <Trophy className="h-3 w-3 text-positive" aria-hidden="true" />
         Ennätys e1RM
       </span>
       <span className="inline-flex items-center gap-1.5">
-        <MessageSquareText className="h-3 w-3 text-primary" aria-hidden="true" />
+        <MessageSquareText className="h-3 w-3 text-info" aria-hidden="true" />
         Urheilijan muistiinpano
       </span>
       {showInferredNote && (
         <span>
-          <span className="text-primary">*</span> = viikko päätelty
+          <span className="text-info">*</span> = viikko päätelty
         </span>
       )}
     </div>
@@ -243,23 +243,23 @@ function ExerciseHistoryTable({
       aria-labelledby={`exercise-${exercise.name}`}
       className={cn(
         'overflow-hidden',
-        embedded ? 'rounded-xl ring-1 ring-white/8' : 'glass-panel rounded-2xl',
+        embedded ? 'rounded-xl ring-1 ring-line-subtle' : 'glass-panel rounded-2xl',
       )}
     >
       <div
         className={cn(
-          'flex flex-col gap-2 border-b border-white/8 sm:flex-row sm:items-center sm:justify-between',
+          'flex flex-col gap-2 border-b border-line-subtle sm:flex-row sm:items-center sm:justify-between',
           embedded ? 'px-3 py-2.5' : 'px-5 py-4',
         )}
       >
         <div className="flex min-w-0 items-center gap-3">
           <div
             className={cn(
-              'flex shrink-0 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20',
+              'flex shrink-0 items-center justify-center rounded-xl bg-info/10 ring-1 ring-info/20',
               embedded ? 'h-6 w-6' : 'h-8 w-8',
             )}
           >
-            <Dumbbell className={cn('text-primary', embedded ? 'h-3 w-3' : 'h-4 w-4')} />
+            <Dumbbell className={cn('text-info', embedded ? 'h-3 w-3' : 'h-4 w-4')} />
           </div>
           <div className="min-w-0">
             <h3
@@ -271,11 +271,11 @@ function ExerciseHistoryTable({
             >
               {exercise.name}
             </h3>
-            <p className={cn('text-muted-foreground', embedded ? 'text-[10px]' : 'text-xs')}>
+            <p className={cn('text-muted-foreground', embedded ? 'text-[11px]' : 'text-xs')}>
               {exercise.sessionCount}{' '}
               {exercise.sessionCount === 1 ? 'suoritus' : 'suoritusta'}
               {exercise.bestE1rm != null && (
-                <span className="text-primary/80">
+                <span className="text-positive">
                   {' '}
                   · Ennätys {exercise.bestE1rm} kg
                 </span>
@@ -302,8 +302,8 @@ function ExerciseHistoryTable({
           <thead>
             <tr
               className={cn(
-                'sticky top-0 z-10 border-b border-white/8 bg-[#121212]/95 text-left uppercase tracking-wider text-muted-foreground backdrop-blur-md',
-                embedded ? 'text-[10px]' : 'text-[11px]',
+                'sticky top-0 z-10 border-b border-line-subtle bg-elevated/95 text-left uppercase tracking-wider text-muted-strong backdrop-blur-md',
+                embedded ? 'text-[11px]' : 'text-xs',
               )}
             >
               <th className={cn('font-medium', embedded ? 'px-2 py-2' : 'px-4 py-3')}>Viikko</th>
@@ -333,20 +333,21 @@ function ExerciseHistoryTable({
                 <tr
                   key={row.setId}
                   className={cn(
-                    'border-b border-white/5 transition-colors',
-                    sessionBlock % 2 === 0 ? 'bg-white/[0.015]' : 'bg-transparent',
-                    isBestSet && 'bg-primary/[0.04]',
-                    isSessionStart && 'border-l-2 border-l-primary/35',
-                    'hover:bg-white/[0.04]',
+                    'border-b border-line-subtle transition-colors hover:bg-surface-2',
+                    sessionBlock % 2 === 0 ? 'bg-zebra' : 'bg-transparent',
+                    isBestSet && 'bg-positive/[0.06]',
+                    isSessionStart && 'border-l-[3px] border-l-info/50',
+                    !isSessionStart && 'border-l-[3px] border-l-transparent',
                   )}
                 >
                   <td className={embedded ? 'px-2 py-2' : 'px-4 py-3'}>
                     {isSessionStart ? (
                       <WeekBadge row={row} isDeload={isDeload} />
                     ) : (
-                      <span className="text-muted-foreground/20" aria-hidden="true">
-                        ·
-                      </span>
+                      <span
+                        className="ml-2 block h-4 w-px bg-line-subtle"
+                        aria-hidden="true"
+                      />
                     )}
                   </td>
                   <td className={embedded ? 'px-2 py-2' : 'px-3 py-3'}>
@@ -376,7 +377,7 @@ function ExerciseHistoryTable({
                               );
                               if (payload) onCopyExercise(payload);
                             }}
-                            className="h-6 shrink-0 bg-primary/15 px-1.5 text-[10px] text-primary hover:bg-primary/25"
+                            className="h-6 shrink-0 bg-primary/15 px-1.5 text-[11px] text-primary hover:bg-primary/25"
                           >
                             <Plus className="mr-0.5 h-3 w-3" />
                             Lisää
@@ -384,58 +385,60 @@ function ExerciseHistoryTable({
                         )}
                       </span>
                     ) : (
-                      <span className="text-muted-foreground/20" aria-hidden="true">
-                        ·
-                      </span>
+                      <span
+                        className="ml-1 block h-4 w-px bg-line-subtle"
+                        aria-hidden="true"
+                      />
                     )}
                   </td>
                   <td className={embedded ? 'px-2 py-2' : 'px-3 py-3'}>
                     <span
                       className={cn(
-                        'inline-flex items-center justify-center rounded-md bg-white/[0.04] font-semibold tabular-nums text-muted-foreground ring-1 ring-white/8',
-                        embedded ? 'h-5 w-5 text-[10px]' : 'h-6 w-6 text-xs',
+                        'inline-flex items-center justify-center rounded-md bg-surface-2 font-semibold tabular-nums text-muted-foreground ring-1 ring-line-subtle',
+                        embedded ? 'h-5 w-5 text-[11px]' : 'h-6 w-6 text-xs',
                       )}
                     >
                       {row.displaySetIndex}
                     </span>
                   </td>
-                  <td
-                    className={cn(
-                      'font-semibold tabular-nums text-foreground',
-                      embedded ? 'px-2 py-2' : 'px-3 py-3',
+                  <td className={embedded ? 'px-2 py-2' : 'px-3 py-3'}>
+                    {row.weightUsed != null ? (
+                      <MetricCell
+                        value={row.weightUsed}
+                        unit="kg"
+                        emphasis="primary"
+                        className={embedded ? 'text-sm' : undefined}
+                      />
+                    ) : (
+                      '—'
                     )}
-                  >
-                    {row.weightUsed != null ? `${row.weightUsed} kg` : '—'}
                   </td>
-                  <td
-                    className={cn(
-                      'font-semibold tabular-nums text-foreground/90',
-                      embedded ? 'px-2 py-2' : 'px-3 py-3',
+                  <td className={embedded ? 'px-2 py-2' : 'px-3 py-3'}>
+                    {row.repsCompleted != null ? (
+                      <MetricCell value={row.repsCompleted} emphasis="secondary" />
+                    ) : (
+                      '—'
                     )}
-                  >
-                    {row.repsCompleted != null ? row.repsCompleted : '—'}
                   </td>
                   <td className={embedded ? 'px-2 py-2' : 'px-3 py-3'}>
                     {row.rpe != null ? (
-                      <RpeBadge rpe={row.rpe} size="md" />
+                      <RpeBadge rpe={row.rpe} size="sm" />
                     ) : (
                       '—'
                     )}
                   </td>
                   <td className={cn('hidden sm:table-cell', embedded ? 'px-2 py-2' : 'px-4 py-3')}>
                     {row.e1rm != null ? (
-                      <span
-                        className={cn(
-                          'inline-flex items-center gap-1 tabular-nums',
-                          isBestSet
-                            ? 'font-semibold text-primary'
-                            : 'text-muted-foreground',
-                        )}
-                      >
+                      <span className="inline-flex items-center gap-1">
                         {isBestSet && (
-                          <Trophy className="h-3.5 w-3.5 shrink-0" aria-label="Ennätys" />
+                          <Trophy className="h-3.5 w-3.5 shrink-0 text-positive" aria-label="Ennätys" />
                         )}
-                        {row.e1rm} kg
+                        <MetricCell
+                          value={row.e1rm}
+                          unit="kg"
+                          emphasis="derived"
+                          highlight={isBestSet}
+                        />
                       </span>
                     ) : (
                       '—'

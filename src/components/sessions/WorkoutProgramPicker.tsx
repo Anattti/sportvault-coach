@@ -30,7 +30,7 @@ export default function WorkoutProgramPicker({
   }
 
   return (
-    <div className="divide-y divide-white/5 overflow-hidden rounded-xl ring-1 ring-white/8">
+    <div className="divide-y divide-line-subtle overflow-hidden rounded-xl ring-1 ring-line-subtle">
       {programs.map((program) => {
         const isSelected = program.workoutId === selectedWorkoutId;
         const isActive = program.workoutId === activeWorkoutId;
@@ -42,7 +42,7 @@ export default function WorkoutProgramPicker({
             key={program.workoutId}
             className={cn(
               'flex w-full items-center gap-1 transition-colors',
-              isSelected ? 'bg-primary/10' : 'hover:bg-white/[0.04]',
+              isSelected ? 'bg-primary/10' : 'hover:bg-surface-2',
             )}
           >
           <button
@@ -50,21 +50,20 @@ export default function WorkoutProgramPicker({
             onClick={() => onSelect(program.workoutId)}
             className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2.5 text-left"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] ring-1 ring-white/8">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-2 ring-1 ring-line-subtle">
               <Dumbbell className="h-3.5 w-3.5 text-primary" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <p className="truncate text-sm font-medium text-foreground">{program.workoutName}</p>
                 {isActive && (
-                  <span className="rounded-md bg-primary/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-primary">
+                  <span className="rounded-md bg-info/15 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-info">
                     Muokattava
                   </span>
                 )}
                 <SessionCycleBadge
                   cycleWeek={latest.cycleWeek}
                   cycleWeeks={latest.cycleWeeks}
-                  className="text-[9px]"
                 />
               </div>
               <p className="mt-0.5 text-[11px] text-muted-foreground">

@@ -39,9 +39,9 @@ export default function CoachActivityFeed({
 
   if (displaySessions.length === 0) {
     return (
-      <Card className="bg-card/50 border-border ring-1 ring-white/5 h-full">
+      <Card className="bg-card/50 border-line ring-1 ring-line-subtle h-full">
         <CardContent className="flex flex-col items-center justify-center p-10 text-center text-muted-foreground min-h-[200px]">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted/50 ring-1 ring-white/5">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-2 ring-1 ring-line-subtle">
             <Dumbbell className="h-6 w-6 opacity-40" />
           </div>
           <p className="font-medium text-foreground/80">Ei treenejä vielä</p>
@@ -54,9 +54,9 @@ export default function CoachActivityFeed({
   }
 
   return (
-    <Card className="bg-card/50 border-border ring-1 ring-white/5 h-full flex flex-col">
+    <Card className="bg-card/50 border-line ring-1 ring-line-subtle h-full flex flex-col">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-base font-semibold">Viimeisimmät treenit</CardTitle>
+        <CardTitle className="text-base font-semibold text-muted-strong">Viimeisimmät treenit</CardTitle>
         <Button
           variant="ghost"
           size="sm"
@@ -69,7 +69,7 @@ export default function CoachActivityFeed({
         </Button>
       </CardHeader>
       <CardContent className="p-0 flex-1">
-        <ul className="divide-y divide-border/60">
+        <ul className="divide-y divide-line-subtle">
           {displaySessions.map((session) => {
             const sessionPRs = prBySession.get(session.id);
             const hasPR = sessionPRs && sessionPRs.length > 0;
@@ -79,12 +79,12 @@ export default function CoachActivityFeed({
                 <Link
                   href={`/clients/${session.clientId}/sessions/${session.id}`}
                   className={cn(
-                    'flex items-center gap-3 px-4 py-3 transition-colors hover:bg-white/[0.03]',
-                    session.isNew && 'bg-primary/[0.04] hover:bg-primary/[0.06]',
+                    'flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-1',
+                    session.isNew && 'bg-positive/[0.04] hover:bg-positive/[0.06]',
                   )}
                 >
-                  <Avatar className="h-8 w-8 shrink-0 border border-white/10">
-                    <AvatarFallback className="bg-primary/10 text-[10px] font-semibold text-primary">
+                  <Avatar className="h-8 w-8 shrink-0 border border-line">
+                    <AvatarFallback className="bg-primary/10 text-[11px] font-semibold text-primary">
                       {getInitials(session.clientNickname)}
                     </AvatarFallback>
                   </Avatar>
@@ -95,12 +95,12 @@ export default function CoachActivityFeed({
                         {session.clientNickname}
                       </p>
                       {session.isNew && (
-                        <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-semibold text-primary ring-1 ring-primary/25">
+                        <span className="shrink-0 rounded-full bg-positive/15 px-1.5 py-0.5 text-[11px] font-semibold text-positive ring-1 ring-positive/25">
                           Uusi
                         </span>
                       )}
                       {hasPR && (
-                        <span className="shrink-0 inline-flex items-center gap-0.5 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-semibold text-primary ring-1 ring-primary/25">
+                        <span className="shrink-0 inline-flex items-center gap-0.5 rounded-full bg-positive/15 px-1.5 py-0.5 text-[11px] font-semibold text-positive ring-1 ring-positive/25">
                           <Trophy className="h-2.5 w-2.5" />
                           PR
                         </span>
@@ -130,9 +130,9 @@ export default function CoachActivityFeed({
                     </span>
                     {session.rpeAverage != null && (
                       <span className={cn(
-                        'inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-medium',
+                        'inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium',
                         session.rpeAverage > 8.5
-                          ? 'bg-red-500/10 text-red-400'
+                          ? 'bg-critical/10 text-critical'
                           : 'bg-accent px-1.5 py-0.5 text-accent-foreground',
                       )}>
                         <Flame className="mr-0.5 h-3 w-3" />

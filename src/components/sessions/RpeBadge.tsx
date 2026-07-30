@@ -4,12 +4,13 @@ import { cn } from '@/lib/utils';
 
 interface RpeBadgeProps {
   rpe: number;
-  size?: 'md' | 'lg' | 'xl';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   showPrefix?: boolean;
   className?: string;
 }
 
 const sizeClasses = {
+  sm: 'min-w-[1.75rem] h-6 px-1.5 text-[11px]',
   md: 'min-w-[2.75rem] h-9 px-2.5 text-sm',
   lg: 'min-w-[3.25rem] h-10 px-3 text-base',
   xl: 'min-w-[4.5rem] h-14 px-4 text-3xl',
@@ -26,7 +27,7 @@ export default function RpeBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center justify-center rounded-lg border border-white/5 font-extrabold tabular-nums',
+        'inline-flex items-center justify-center rounded-lg border border-line-subtle font-extrabold tabular-nums',
         sizeClasses[size],
         className,
       )}
@@ -45,7 +46,7 @@ export function RpeKpiCard({ rpeAverage }: RpeKpiCardProps) {
   const styles = rpeAverage != null ? getRpeStyles(rpeAverage) : null;
 
   return (
-    <div className="glass-panel group relative overflow-hidden rounded-2xl p-5 transition-all duration-300 hover:border-white/15 hover:shadow-neon-sm">
+    <div className="glass-panel group relative overflow-hidden rounded-2xl p-5 transition-all duration-300 hover:border-line hover:shadow-neon-sm">
       {styles && (
         <div
           className="absolute inset-0 opacity-80 transition-opacity duration-500 group-hover:opacity-100"
@@ -59,7 +60,7 @@ export function RpeKpiCard({ rpeAverage }: RpeKpiCardProps) {
             RPE
           </p>
           <div
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/5"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line-subtle"
             style={
               styles
                 ? { backgroundColor: styles.backgroundColor, color: styles.color }

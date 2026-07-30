@@ -94,9 +94,9 @@ export default function DashboardWeeklyChart({ variant, data }: DashboardWeeklyC
           <div
             className={cn(
               'flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium ring-1 shrink-0',
-              trend.direction === 'up' && 'bg-primary/10 text-primary ring-primary/20',
-              trend.direction === 'down' && 'bg-destructive/10 text-destructive ring-destructive/20',
-              trend.direction === 'neutral' && 'bg-muted text-muted-foreground ring-white/10',
+              trend.direction === 'up' && 'bg-positive/10 text-positive ring-positive/20',
+              trend.direction === 'down' && 'bg-critical/10 text-critical ring-critical/20',
+              trend.direction === 'neutral' && 'bg-muted text-muted-foreground ring-line',
             )}
           >
             <TrendIcon className="h-3.5 w-3.5" />
@@ -119,31 +119,31 @@ export default function DashboardWeeklyChart({ variant, data }: DashboardWeeklyC
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
-                  stroke="rgba(255,255,255,0.06)"
+                  stroke="var(--line-subtle)"
                 />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: 'rgba(255,255,255,0.45)', fontSize: 11 }}
+                  tick={{ fill: 'var(--muted-foreground)', fontSize: 11 }}
                   dy={8}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: 'rgba(255,255,255,0.45)', fontSize: 11 }}
+                  tick={{ fill: 'var(--muted-foreground)', fontSize: 11 }}
                   tickFormatter={(v) => formatYAxis(Number(v), variant)}
                   allowDecimals={false}
                 />
                 <Tooltip
-                  cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+                  cursor={{ fill: 'var(--surface-2)' }}
                   contentStyle={{
-                    backgroundColor: '#141414',
-                    borderColor: 'rgba(255,255,255,0.1)',
+                    backgroundColor: 'var(--elevated)',
+                    borderColor: 'var(--border)',
                     borderRadius: '10px',
                     fontSize: '12px',
                   }}
-                  labelStyle={{ color: 'rgba(255,255,255,0.6)', marginBottom: 4 }}
+                  labelStyle={{ color: 'var(--muted-foreground)', marginBottom: 4 }}
                   formatter={(value) => [
                     formatValue(Number(value), variant),
                     config.tooltipLabel,
@@ -153,8 +153,16 @@ export default function DashboardWeeklyChart({ variant, data }: DashboardWeeklyC
                   {data.map((entry) => (
                     <Cell
                       key={entry.label}
-                      fill={entry.isCurrentWeek ? '#00FF41' : 'rgba(0, 255, 65, 0.35)'}
-                      stroke={entry.isCurrentWeek ? 'rgba(0, 255, 65, 0.6)' : 'transparent'}
+                      fill={
+                        entry.isCurrentWeek
+                          ? 'var(--primary)'
+                          : 'color-mix(in srgb, var(--primary) 35%, transparent)'
+                      }
+                      stroke={
+                        entry.isCurrentWeek
+                          ? 'color-mix(in srgb, var(--primary) 60%, transparent)'
+                          : 'transparent'
+                      }
                       strokeWidth={entry.isCurrentWeek ? 1 : 0}
                     />
                   ))}

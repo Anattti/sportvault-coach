@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import AssignProgramDialog from '@/components/programs/AssignProgramDialog';
 import ClientProgramCard from '@/components/programs/ClientProgramCard';
-import { ClipboardList, Plus } from 'lucide-react';
+import { ClipboardList, FileSpreadsheet, Plus } from 'lucide-react';
 import {
   buildUpdaterNicknameMap,
   collectWorkoutEditorIds,
@@ -38,13 +38,42 @@ export default async function ClientProgramsPage({ params }: { params: Promise<{
     .order('created_at', { ascending: false });
 
   const programRows = clientPrograms ?? [];
-  const editorIds = collectWorkoutEditorIds(programRows);
+  const workoutIds = programRows.map((prog) => prog.id);
+
+  const { data: recentSessions } = workoutIds.length
+    ? await supabase
+        .from('workout_sessions')
+        .select('workout_id, date')
+        .eq('user_id', clientId)
+        .in('workout_id', workoutIds)
+        .not('date', 'is', null)
+        .order('date', { ascending: false })
+    : { data: [] };
+
+  const lastDoneAt = new Map<string, string>();
+  for (const session of recentSessions ?? []) {
+    if (!session.workout_id || !session.date) continue;
+    if (!lastDoneAt.has(session.workout_id)) {
+      lastDoneAt.set(session.workout_id, session.date);
+    }
+  }
+
+  const sortedProgramRows = [...programRows].sort((a, b) => {
+    const aDate = lastDoneAt.get(a.id);
+    const bDate = lastDoneAt.get(b.id);
+    if (aDate && bDate) return bDate.localeCompare(aDate);
+    if (aDate) return -1;
+    if (bDate) return 1;
+    return (b.created_at ?? '').localeCompare(a.created_at ?? '');
+  });
+
+  const editorIds = collectWorkoutEditorIds(sortedProgramRows);
   const { data: editorProfiles } = editorIds.length
     ? await supabase.from('user_profiles').select('id, nickname').in('id', editorIds)
     : { data: [] };
   const updaterNicknames = buildUpdaterNicknameMap(editorProfiles);
 
-  const averageDurations = await fetchAverageWorkoutDurations(supabase, programRows);
+  const averageDurations = await fetchAverageWorkoutDurations(supabase, sortedProgramRows);
 
   const { data: coachTemplates } = await supabase
     .from('workouts')
@@ -70,6 +99,15 @@ export default async function ClientProgramsPage({ params }: { params: Promise<{
             <Plus className="mr-2 h-4 w-4" />
             Luo uusi treeni
           </Button>
+          <Button
+            variant="outline"
+            className="border-white/10 bg-white/[0.03]"
+            render={<Link href={`/clients/${clientId}/programs/new?import=1`} />}
+            nativeButton={false}
+          >
+            <FileSpreadsheet className="mr-2 h-4 w-4 text-primary" />
+            Tuo Excelistä
+          </Button>
           <AssignProgramDialog
             clientId={clientId}
             coachId={user.id}
@@ -78,7 +116,7 @@ export default async function ClientProgramsPage({ params }: { params: Promise<{
         </div>
       </div>
 
-      {programRows.length === 0 ? (
+      {sortedProgramRows.length === 0 ? (
         <Card className="glass-panel border-white/8">
           <CardContent className="flex flex-col items-center justify-center p-12 text-center">
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 ring-1 ring-primary/25 shadow-neon-sm">
@@ -97,6 +135,15 @@ export default async function ClientProgramsPage({ params }: { params: Promise<{
                 <Plus className="mr-2 h-4 w-4" />
                 Luo ensimmäinen treeni
               </Button>
+              <Button
+                variant="outline"
+                className="border-white/10 bg-white/[0.03]"
+                render={<Link href={`/clients/${clientId}/programs/new?import=1`} />}
+                nativeButton={false}
+              >
+                <FileSpreadsheet className="mr-2 h-4 w-4 text-primary" />
+                Tuo Excelistä
+              </Button>
               <AssignProgramDialog
                 clientId={clientId}
                 coachId={user.id}
@@ -107,7 +154,7 @@ export default async function ClientProgramsPage({ params }: { params: Promise<{
         </Card>
       ) : (
         <div className="grid gap-5 md:grid-cols-2">
-          {programRows.map((prog) => (
+          {sortedProgramRows.map((prog) => (
             <ClientProgramCard
               key={prog.id}
               id={prog.id}

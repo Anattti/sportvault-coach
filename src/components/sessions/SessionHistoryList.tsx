@@ -108,8 +108,8 @@ function CompactSessionRow({
   const content = (
     <>
       <div className="flex min-w-0 flex-1 items-start gap-2.5">
-        <div className="flex w-10 shrink-0 flex-col items-center rounded-lg bg-white/[0.04] py-1 ring-1 ring-white/8">
-          <span className="text-[9px] font-semibold uppercase text-muted-foreground">
+        <div className="flex w-10 shrink-0 flex-col items-center rounded-lg bg-surface-2 py-1 ring-1 ring-line-subtle">
+          <span className="text-[11px] font-semibold uppercase text-muted-foreground">
             {formatWeekdayShortFi(date)}
           </span>
           <span className="text-sm font-bold tabular-nums leading-none">{date.getDate()}</span>
@@ -122,7 +122,6 @@ function CompactSessionRow({
             <SessionCycleBadge
               cycleWeek={session.cycleWeek}
               cycleWeeks={session.cycleWeeks}
-              className="text-[9px]"
             />
             <SessionNoteIcons
               hasAthleteNote={session.hasAthleteNote}
@@ -155,7 +154,7 @@ function CompactSessionRow({
       <button
         type="button"
         onClick={() => onSessionSelect?.(session.id)}
-        className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-white/[0.04]"
+        className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-surface-2"
       >
         {content}
         <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -164,7 +163,7 @@ function CompactSessionRow({
   }
 
   return (
-    <div className="relative flex items-center gap-2 px-3 py-2.5 transition-colors hover:bg-white/[0.03] group">
+    <div className="relative flex items-center gap-2 px-3 py-2.5 transition-colors hover:bg-surface-2 group">
       <Link
         href={`/clients/${clientId}/sessions/${session.id}`}
         className="absolute inset-0 z-0"
@@ -226,7 +225,7 @@ export default function SessionHistoryList({
           {filteredSessions.length}{' '}
           {filteredSessions.length === 1 ? 'treeni' : 'treeniä'}
         </p>
-        <div className="divide-y divide-white/5 overflow-hidden rounded-xl ring-1 ring-white/8">
+        <div className="divide-y divide-line-subtle overflow-hidden rounded-xl ring-1 ring-line-subtle">
           {compactSessions.map((session) => (
             <CompactSessionRow
               key={session.id}
@@ -257,7 +256,7 @@ export default function SessionHistoryList({
           {filteredSessions.length === 1 ? 'treeni' : 'treeniä'}
           {filter !== 'all' && ` valitulla jaksolla`}
         </p>
-        <div className="flex flex-wrap gap-1.5 rounded-lg bg-white/5 p-1 ring-1 ring-white/8">
+        <div className="flex flex-wrap gap-1.5 rounded-lg bg-surface-2 p-1 ring-1 ring-line-subtle">
           {filterOptions.map((option) => {
             const isActive = filter === option.value;
             return (
@@ -269,7 +268,7 @@ export default function SessionHistoryList({
                   'rounded-md px-3 py-1.5 text-xs font-semibold transition-all',
                   isActive
                     ? primaryActiveClassName
-                    : 'text-muted-foreground hover:bg-white/5 hover:text-foreground',
+                    : 'text-muted-foreground hover:bg-surface-1 hover:text-foreground',
                 )}
               >
                 {option.label}
@@ -294,14 +293,14 @@ export default function SessionHistoryList({
         <div className="space-y-6">
           {groupedSessions.map((group) => (
             <section key={group.label}>
-              <h3 className="mb-2 px-1 text-sm font-semibold text-primary">
+              <h3 className="mb-2 px-1 text-sm font-semibold text-info">
                 {group.label}
               </h3>
-              <div className="glass-panel rounded-2xl overflow-hidden divide-y divide-white/5">
+              <div className="glass-panel rounded-2xl overflow-hidden divide-y divide-line-subtle">
                 {group.sessions.map((session) => (
                   <div
                     key={session.id}
-                    className="relative flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-white/[0.03] group"
+                    className="relative flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-surface-2 group"
                   >
                     <Link
                       href={`/clients/${clientId}/sessions/${session.id}`}
@@ -309,14 +308,14 @@ export default function SessionHistoryList({
                       aria-label={`Avaa treeni ${session.workoutName ?? 'Nimetön treeni'} ${formatDateFi(parseISO(session.date))}`}
                     />
 
-                    <div className="relative z-10 flex w-[3.25rem] shrink-0 flex-col items-center rounded-xl bg-white/[0.04] py-2 ring-1 ring-white/8 pointer-events-none">
-                      <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <div className="relative z-10 flex w-[3.25rem] shrink-0 flex-col items-center rounded-xl bg-surface-2 py-2 ring-1 ring-line-subtle pointer-events-none">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                         {formatWeekdayShortFi(parseISO(session.date))}
                       </span>
                       <span className="text-xl font-bold tabular-nums leading-none text-foreground">
                         {parseISO(session.date).getDate()}
                       </span>
-                      <span className="text-[10px] font-medium tabular-nums text-muted-foreground">
+                      <span className="text-[11px] font-medium tabular-nums text-muted-foreground">
                         {formatMonthDayFi(parseISO(session.date))}
                       </span>
                     </div>
@@ -379,7 +378,7 @@ export default function SessionHistoryList({
                           {session.totalVolume.toLocaleString('fi-FI')} kg
                         </p>
                         {session.rpeAverage != null && (
-                          <span className="inline-flex items-center text-[10px] font-medium text-muted-foreground">
+                          <span className="inline-flex items-center text-[11px] font-medium text-muted-foreground">
                             <Flame className="mr-0.5 h-3 w-3 text-accent" />
                             RPE {session.rpeAverage.toFixed(1)}
                           </span>

@@ -166,13 +166,13 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
   return (
     <div className="min-h-screen flex flex-col justify-center items-center p-4 bg-black relative overflow-hidden">
       {/* Decorative background gradients */}
-      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-[#00FF41]/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-[#00FF41]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="w-full max-w-md mx-auto space-y-8 z-10 relative">
         <div className="text-center space-y-2 flex flex-col items-center">
           <div className="flex items-center justify-center gap-1">
-            <h1 className="text-3xl font-bold tracking-tighter text-[#00FF41]">
+            <h1 className="text-3xl font-bold tracking-tighter text-primary">
               SportVault Coach
             </h1>
             <PulsingLogo width={28} height={28} />
@@ -186,10 +186,10 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
 
         <motion.div
           layout
-          className="bg-[#121212] border border-white/5 rounded-2xl p-6 shadow-xl overflow-hidden glass-panel"
+          className="bg-elevated border border-white/5 rounded-2xl p-6 shadow-xl overflow-hidden glass-panel"
           transition={{ type: "spring", bounce: 0, duration: 0.4 }}
         >
-          <div className="grid grid-cols-2 p-1 gap-1 bg-[#1A1A1A] rounded-lg mb-8">
+          <div className="grid grid-cols-2 p-1 gap-1 bg-card rounded-lg mb-8">
             {(['login', 'register'] as const).map((tab) => (
               <button
                 key={tab}
@@ -203,7 +203,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
                 {activeTab === tab && (
                   <motion.div
                     layoutId="activeTab"
-                    className="absolute inset-0 bg-[#00FF41] rounded-md -z-10 shadow-neon-sm"
+                    className="absolute inset-0 bg-primary rounded-md -z-10 shadow-neon-sm"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
                 )}
@@ -218,7 +218,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-sm rounded-xl mb-6"
+                  className="p-3 bg-destructive/10 border border-destructive/20 text-destructive text-sm rounded-xl mb-6"
                 >
                   {error}
                 </motion.div>
@@ -245,7 +245,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
                         Yrityksen tai tiimin nimi
                       </Label>
                       <div className="relative group">
-                        <Building className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-[#00FF41] transition-colors duration-300" size={18} />
+                        <Building className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-primary transition-colors duration-300" size={18} />
                         <Input
                           id="businessName"
                           type="text"
@@ -255,8 +255,8 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
                           required={isRegistering}
                           disabled={isLoading}
                           className={cn(
-                            "pl-10 bg-[#1A1A1A] border-white/5 h-12 transition-all duration-300 text-white placeholder:text-white/20 rounded-xl",
-                            "focus:border-[#00FF41]/50 focus:bg-[#202020] focus:ring-0 outline-none"
+                            "pl-10 bg-card border-white/5 h-12 transition-all duration-300 text-white placeholder:text-white/20 rounded-xl",
+                            "focus:border-primary/50 focus:bg-surface-3 focus:ring-0 outline-none"
                           )}
                         />
                       </div>
@@ -268,7 +268,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
                       Sähköposti
                     </Label>
                     <div className="relative group">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-[#00FF41] transition-colors duration-300" size={18} />
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-primary transition-colors duration-300" size={18} />
                       <Input
                         id="email"
                         type="email"
@@ -278,8 +278,8 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
                         required
                         disabled={isLoading}
                         className={cn(
-                          "pl-10 bg-[#1A1A1A] border-white/5 h-12 transition-all duration-300 text-white placeholder:text-white/20 rounded-xl",
-                          "focus:border-[#00FF41]/50 focus:bg-[#202020] focus:ring-0 outline-none"
+                          "pl-10 bg-card border-white/5 h-12 transition-all duration-300 text-white placeholder:text-white/20 rounded-xl",
+                          "focus:border-primary/50 focus:bg-surface-3 focus:ring-0 outline-none"
                         )}
                       />
                     </div>
@@ -290,7 +290,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
                       Salasana
                     </Label>
                     <div className="relative group">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-[#00FF41] transition-colors duration-300" size={18} />
+                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-primary transition-colors duration-300" size={18} />
                       <Input
                         id="password"
                         type="password"
@@ -301,15 +301,15 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
                         minLength={6}
                         disabled={isLoading}
                         className={cn(
-                          "pl-10 bg-[#1A1A1A] border-white/5 h-12 transition-all duration-300 text-white placeholder:text-white/20 rounded-xl",
-                          "focus:border-[#00FF41]/50 focus:bg-[#202020] focus:ring-0 outline-none"
+                          "pl-10 bg-card border-white/5 h-12 transition-all duration-300 text-white placeholder:text-white/20 rounded-xl",
+                          "focus:border-primary/50 focus:bg-surface-3 focus:ring-0 outline-none"
                         )}
                       />
                     </div>
                   </div>
 
                   <Button
-                    className="w-full h-12 mt-4 bg-[#00FF41] hover:bg-[#00FF41]/90 text-black font-bold text-base tracking-wide transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,65,0.2)] rounded-xl"
+                    className="w-full h-12 mt-4 bg-primary hover:bg-primary/90 text-black font-bold text-base tracking-wide transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,65,0.2)] rounded-xl"
                     disabled={isLoading}
                     type="submit"
                   >
@@ -334,7 +334,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
                 <Button
                   variant="link"
                   type="button"
-                  className="text-white/30 hover:text-[#00FF41] text-sm font-normal transition-colors"
+                  className="text-white/30 hover:text-primary text-sm font-normal transition-colors"
                   disabled={isLoading}
                   onClick={openForgotPassword}
                 >
@@ -360,7 +360,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
       </div>
 
       <Dialog open={forgotPasswordOpen} onOpenChange={setForgotPasswordOpen}>
-        <DialogContent className="bg-[#121212] border-white/10 text-white sm:max-w-md">
+        <DialogContent className="bg-elevated border-white/10 text-white sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-white">Palauta salasana</DialogTitle>
             <DialogDescription className="text-white/50">
@@ -370,7 +370,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
 
           {resetSuccess ? (
             <div className="space-y-4">
-              <p className="text-sm text-[#00FF41]">
+              <p className="text-sm text-primary">
                 Jos tilillä on sähköposti <strong>{resetEmail.trim().toLowerCase()}</strong>, palautuslinkki on lähetetty.
               </p>
               <ul className="text-sm text-white/50 space-y-1 list-disc list-inside">
@@ -381,7 +381,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
               </ul>
               <Button
                 type="button"
-                className="w-full bg-[#00FF41] hover:bg-[#00FF41]/90 text-black font-bold"
+                className="w-full bg-primary hover:bg-primary/90 text-black font-bold"
                 onClick={() => setForgotPasswordOpen(false)}
               >
                 Sulje
@@ -390,7 +390,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
           ) : (
             <form onSubmit={handleForgotPassword} className="space-y-4">
               {resetError && (
-                <p className="p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-sm rounded-xl">
+                <p className="p-3 bg-destructive/10 border border-destructive/20 text-destructive text-sm rounded-xl">
                   {resetError}
                 </p>
               )}
@@ -400,7 +400,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
                   Sähköposti
                 </Label>
                 <div className="relative group">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-[#00FF41] transition-colors duration-300" size={18} />
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-primary transition-colors duration-300" size={18} />
                   <Input
                     id="resetEmail"
                     type="email"
@@ -410,8 +410,8 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
                     required
                     disabled={resetLoading}
                     className={cn(
-                      "pl-10 bg-[#1A1A1A] border-white/5 h-12 text-white placeholder:text-white/20 rounded-xl",
-                      "focus:border-[#00FF41]/50 focus:bg-[#202020] focus:ring-0 outline-none"
+                      "pl-10 bg-card border-white/5 h-12 text-white placeholder:text-white/20 rounded-xl",
+                      "focus:border-primary/50 focus:bg-surface-3 focus:ring-0 outline-none"
                     )}
                   />
                 </div>
@@ -419,7 +419,7 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
 
               <Button
                 type="submit"
-                className="w-full h-12 bg-[#00FF41] hover:bg-[#00FF41]/90 text-black font-bold"
+                className="w-full h-12 bg-primary hover:bg-primary/90 text-black font-bold"
                 disabled={resetLoading}
               >
                 {resetLoading ? (

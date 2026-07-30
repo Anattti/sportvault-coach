@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { WORKOUT_TYPES } from '@/components/workout/ProgramSettingsStrip';
+import CycleWeeksInput from '@/components/workout/CycleWeeksInput';
 
 interface Props {
   programName: string;
@@ -76,18 +77,12 @@ export default function CreateWorkoutSidebar({
           <label className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
             Kesto (viikkoa)
           </label>
-          <Select value={String(cycleWeeks)} onValueChange={(v) => v && setCycleWeeks(parseInt(v))}>
-            <SelectTrigger className="w-full rounded-xl border-white/10 bg-black/20">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="glass-panel border-white/10">
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((num) => (
-                <SelectItem key={num} value={String(num)} className="cursor-pointer">
-                  {num === 1 ? '1 viikko (ei jaksoa)' : `${num} viikkoa`}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <CycleWeeksInput
+            value={cycleWeeks}
+            onChange={setCycleWeeks}
+            size="md"
+            className="w-full justify-between"
+          />
         </div>
         <div className="space-y-2">
           <label className="text-sm font-medium uppercase tracking-wider text-muted-foreground">

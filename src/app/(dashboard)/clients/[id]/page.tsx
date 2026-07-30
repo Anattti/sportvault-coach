@@ -191,8 +191,8 @@ export default async function ClientOverviewPage({ params }: { params: Promise<{
               className={cn(
                 'mt-2 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium',
                 latestRpeElevated
-                  ? 'bg-red-500/10 text-red-400 ring-1 ring-red-500/20'
-                  : 'bg-accent/10 text-muted-foreground',
+                  ? 'bg-critical/10 text-critical ring-1 ring-critical/20'
+                  : 'bg-surface-2 text-muted-foreground',
               )}
             >
               <Flame className="h-3 w-3" />
@@ -200,7 +200,7 @@ export default async function ClientOverviewPage({ params }: { params: Promise<{
             </div>
           )}
           {isInactive && (
-            <div className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-amber-400">
+            <div className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-caution">
               <AlertTriangle className="h-3 w-3" />
               Pitkä tauko treeneistä
             </div>

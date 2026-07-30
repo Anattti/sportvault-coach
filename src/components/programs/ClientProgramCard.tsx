@@ -32,10 +32,10 @@ function StatChip({
   value: string;
 }) {
   return (
-    <div className="rounded-xl bg-white/[0.03] px-3 py-2.5 ring-1 ring-white/8">
+    <div className="rounded-xl bg-surface-1 px-3 py-2.5 ring-1 ring-line-subtle">
       <div className="mb-1 flex items-center justify-center gap-1 text-muted-foreground">
         <Icon className="h-3 w-3 shrink-0" />
-        <span className="text-[10px] font-medium uppercase tracking-wider">{label}</span>
+        <span className="text-[11px] font-medium uppercase tracking-wider">{label}</span>
       </div>
       <p className="text-center text-sm font-semibold tabular-nums text-foreground">{value}</p>
     </div>
@@ -76,7 +76,7 @@ export default function ClientProgramCard({
               {program}
             </h3>
             {managedByCoach && (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary ring-1 ring-primary/25">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary ring-1 ring-primary/25">
                 <Sparkles className="h-3 w-3" />
                 Valmentajan
               </span>

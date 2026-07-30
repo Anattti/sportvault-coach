@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { StatusChip } from '@/components/ui/status-chip';
 import {
   getClientTabIconClassName,
   getClientTabLinkClassName,
@@ -35,23 +35,23 @@ interface ClientProfileHeaderProps {
 
 const statusConfig: Record<
   string,
-  { label: string; className: string }
+  { label: string; variant: 'positive' | 'neutral' | 'caution' }
 > = {
   active: {
     label: 'Aktiivinen',
-    className: 'border-primary/25 bg-primary/10 text-primary',
+    variant: 'positive',
   },
   pending: {
     label: 'Odottaa',
-    className: 'border-white/15 bg-white/5 text-muted-foreground',
+    variant: 'neutral',
   },
   paused: {
     label: 'Tauolla',
-    className: 'border-amber-500/25 bg-amber-500/10 text-amber-400',
+    variant: 'caution',
   },
   ended: {
     label: 'Päättynyt',
-    className: 'border-white/10 bg-white/[0.03] text-white/35',
+    variant: 'neutral',
   },
 };
 
@@ -69,8 +69,8 @@ function StatChip({
   children: React.ReactNode;
 }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 text-xs text-muted-foreground">
-      <Icon className="h-3 w-3 shrink-0 text-white/30" aria-hidden="true" />
+    <span className="inline-flex items-center gap-1.5 rounded-lg border border-line-subtle bg-surface-1 px-2.5 py-1 text-xs text-muted-foreground">
+      <Icon className="h-3 w-3 shrink-0 text-muted-foreground/60" aria-hidden="true" />
       {children}
     </span>
   );
@@ -91,7 +91,7 @@ export default function ClientProfileHeader({ client }: ClientProfileHeaderProps
   const displayName = profile?.nickname || 'Nimetön urheilija';
   const status = statusConfig[client.status] ?? {
     label: client.status,
-    className: 'border-border text-foreground',
+    variant: 'neutral' as const,
   };
 
   const hasStats =
@@ -141,7 +141,7 @@ export default function ClientProfileHeader({ client }: ClientProfileHeaderProps
         Takaisin asiakkaisiin
       </Link>
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-card/40 ring-1 ring-white/5">
+      <div className="overflow-hidden rounded-2xl border border-line bg-card/40 ring-1 ring-line-subtle">
         <div className="h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
         <div className="p-4 md:p-6">
@@ -158,12 +158,12 @@ export default function ClientProfileHeader({ client }: ClientProfileHeaderProps
                   <h1 className="text-2xl font-bold tracking-tight break-words md:text-3xl">
                     {displayName}
                   </h1>
-                  <Badge
-                    variant="outline"
-                    className={cn('shrink-0 text-[11px] font-semibold uppercase tracking-wide', status.className)}
+                  <StatusChip
+                    variant={status.variant}
+                    className="shrink-0 uppercase tracking-wide"
                   >
                     {status.label}
-                  </Badge>
+                  </StatusChip>
                 </div>
 
                 {hasStats && (
@@ -184,7 +184,7 @@ export default function ClientProfileHeader({ client }: ClientProfileHeaderProps
                 )}
 
                 {profile?.fitness_goals && (
-                  <div className="mt-3 flex items-start gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2">
+                  <div className="mt-3 flex items-start gap-2 rounded-lg border border-line-subtle bg-surface-1 px-3 py-2">
                     <Target className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary/70" aria-hidden="true" />
                     <p className="text-xs text-muted-foreground leading-relaxed">
                       <span className="font-medium text-foreground/80">Tavoitteet: </span>

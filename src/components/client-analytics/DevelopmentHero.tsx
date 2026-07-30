@@ -83,9 +83,9 @@ export default function DevelopmentHero({
         )}
       >
         {summary.strengthTrend === 'up' || summary.volumeTrend === 'up' ? (
-          <TrendingUp className="h-5 w-5 shrink-0 text-primary mt-0.5" />
+          <TrendingUp className="h-5 w-5 shrink-0 text-positive mt-0.5" />
         ) : summary.strengthTrend === 'down' || summary.volumeTrend === 'down' ? (
-          <TrendingDown className="h-5 w-5 shrink-0 text-destructive mt-0.5" />
+          <TrendingDown className="h-5 w-5 shrink-0 text-critical mt-0.5" />
         ) : (
           <Flame className="h-5 w-5 shrink-0 text-muted-foreground mt-0.5" />
         )}

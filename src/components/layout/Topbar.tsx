@@ -68,7 +68,7 @@ export default function Topbar({ notifications }: { notifications: WorkoutNotifi
               </AvatarFallback>
             </Avatar>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 bg-[#121212] border-white/5 shadow-xl shadow-black/50" align="end">
+          <DropdownMenuContent className="w-56 bg-elevated border-white/5 shadow-xl shadow-black/50" align="end">
             <DropdownMenuGroup>
               <DropdownMenuLabel className="font-normal">
                 <div className="flex flex-col space-y-1">

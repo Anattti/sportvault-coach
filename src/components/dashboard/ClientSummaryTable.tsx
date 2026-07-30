@@ -8,8 +8,8 @@ import { AlertTriangle, ArrowRight, ArrowUpDown, TrendingDown, TrendingUp } from
 import { ClientOverview } from '@/types';
 import CycleWeekIndicator from '@/components/programs/CycleWeekIndicator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { StatusChip } from '@/components/ui/status-chip';
 import {
   Table,
   TableBody,
@@ -57,10 +57,10 @@ function formatRelativeDate(dateString: string | null): string {
 }
 
 function getRowHighlight(client: ClientOverview): string {
-  if (client.rpeElevated) return 'bg-red-500/[0.04] hover:bg-red-500/[0.07]';
-  if (client.status === 'inactive') return 'bg-amber-500/[0.04] hover:bg-amber-500/[0.07]';
-  if (!client.trainedThisWeek) return 'bg-amber-500/[0.02] hover:bg-amber-500/[0.04]';
-  return 'hover:bg-white/[0.02]';
+  if (client.rpeElevated) return 'bg-critical/[0.06] hover:bg-critical/[0.09]';
+  if (client.status === 'inactive') return 'bg-caution/[0.06] hover:bg-caution/[0.09]';
+  if (!client.trainedThisWeek) return 'bg-caution/[0.04] hover:bg-caution/[0.06]';
+  return 'hover:bg-surface-1';
 }
 
 export default function ClientSummaryTable({ clients }: ClientSummaryTableProps) {
@@ -95,9 +95,9 @@ export default function ClientSummaryTable({ clients }: ClientSummaryTableProps)
   };
 
   return (
-    <Card className="bg-card/50 border-border ring-1 ring-white/5">
+    <Card className="bg-card/50 border-line ring-1 ring-line-subtle">
       <CardHeader className="flex flex-row items-center justify-between pb-3">
-        <CardTitle className="text-base font-semibold">Asiakkaiden yhteenveto</CardTitle>
+        <CardTitle className="text-base font-semibold text-muted-strong">Asiakkaiden yhteenveto</CardTitle>
         <Button
           variant="ghost"
           size="sm"
@@ -129,7 +129,7 @@ export default function ClientSummaryTable({ clients }: ClientSummaryTableProps)
                 'inline-flex items-center gap-1 rounded-md px-3 py-2 text-xs font-medium transition-colors min-h-[44px]',
                 sortKey === key
                   ? 'bg-primary/15 text-primary ring-1 ring-primary/30'
-                  : 'bg-white/5 text-muted-foreground hover:text-foreground',
+                  : 'bg-surface-2 text-muted-foreground hover:text-foreground',
               )}
             >
               {label}
@@ -141,7 +141,7 @@ export default function ClientSummaryTable({ clients }: ClientSummaryTableProps)
         </div>
 
         {/* Mobile card list */}
-        <div className="md:hidden divide-y divide-border/40 px-4">
+        <div className="md:hidden divide-y divide-line-subtle px-4">
           {sorted.map((client) => (
             <MobileClientCard key={client.clientId} client={client} />
           ))}
@@ -151,7 +151,7 @@ export default function ClientSummaryTable({ clients }: ClientSummaryTableProps)
         <div className="hidden md:block overflow-x-auto">
         <Table>
           <TableHeader>
-            <TableRow className="border-border/60 hover:bg-transparent">
+            <TableRow className="border-line-subtle hover:bg-transparent">
               <SortableHead
                 label="Asiakas"
                 sortKey="nickname"
@@ -206,7 +206,7 @@ export default function ClientSummaryTable({ clients }: ClientSummaryTableProps)
             {sorted.map((client) => (
               <TableRow
                 key={client.clientId}
-                className={cn('border-border/40 transition-colors', getRowHighlight(client))}
+                className={cn('border-line-subtle transition-colors', getRowHighlight(client))}
               >
                 <TableCell className="pl-4">
                   <Link
@@ -239,7 +239,7 @@ export default function ClientSummaryTable({ clients }: ClientSummaryTableProps)
                     {client.avgRpe != null ? client.avgRpe.toFixed(1) : '—'}
                     {client.rpeElevated && (
                       <span title="Korkea RPE">
-                        <AlertTriangle className="h-3.5 w-3.5 text-red-400" />
+                        <AlertTriangle className="h-3.5 w-3.5 text-critical" />
                       </span>
                     )}
                   </span>
@@ -261,9 +261,9 @@ export default function ClientSummaryTable({ clients }: ClientSummaryTableProps)
 }
 
 function getMobileCardHighlight(client: ClientOverview): string {
-  if (client.rpeElevated) return 'bg-red-500/[0.04]';
-  if (client.status === 'inactive') return 'bg-amber-500/[0.04]';
-  if (!client.trainedThisWeek) return 'bg-amber-500/[0.02]';
+  if (client.rpeElevated) return 'bg-critical/[0.06]';
+  if (client.status === 'inactive') return 'bg-caution/[0.06]';
+  if (!client.trainedThisWeek) return 'bg-caution/[0.04]';
   return '';
 }
 
@@ -272,7 +272,7 @@ function MobileClientCard({ client }: { client: ClientOverview }) {
     <Link
       href={`/clients/${client.clientId}`}
       className={cn(
-        'flex flex-col gap-2 py-3 transition-colors active:bg-white/[0.03]',
+        'flex flex-col gap-2 py-3 transition-colors active:bg-surface-1',
         getMobileCardHighlight(client),
       )}
     >
@@ -282,17 +282,17 @@ function MobileClientCard({ client }: { client: ClientOverview }) {
       </div>
       <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
         <div>
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Viimeisin treeni</span>
+          <span className="text-[11px] uppercase tracking-wider text-muted-foreground">Viimeisin treeni</span>
           <p className="text-muted-foreground">{formatRelativeDate(client.lastSessionDate)}</p>
         </div>
         <div>
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Treenit / vk</span>
+          <span className="text-[11px] uppercase tracking-wider text-muted-foreground">Treenit / vk</span>
           <div className="mt-0.5">
             <ComplianceCell client={client} />
           </div>
         </div>
         <div className="col-span-2">
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Volyymi / vk</span>
+          <span className="text-[11px] uppercase tracking-wider text-muted-foreground">Volyymi / vk</span>
           <div className="flex items-center gap-2">
             <span className="tabular-nums">
               {client.totalVolumeThisWeek > 0
@@ -371,7 +371,7 @@ function ProgramCell({ client }: { client: ClientOverview }) {
         />
         {(client.activeProgramName ?? client.programName) && (
           <p
-            className="max-w-[140px] truncate text-[10px] text-muted-foreground"
+            className="max-w-[140px] truncate text-[11px] text-muted-foreground"
             title={client.activeProgramName ?? client.programName ?? undefined}
           >
             {client.activeProgramName ?? client.programName}
@@ -385,7 +385,7 @@ function ProgramCell({ client }: { client: ClientOverview }) {
     <span className="text-xs text-muted-foreground">
       {client.activeProgramName ?? client.programName ?? '—'}
       {client.programStuck && (
-        <AlertTriangle className="ml-1 inline h-3 w-3 text-purple-400" aria-label="Ohjelma jumissa" />
+        <AlertTriangle className="ml-1 inline h-3 w-3 text-critical" aria-label="Ohjelma jumissa" />
       )}
     </span>
   );
@@ -397,7 +397,7 @@ function ComplianceCell({ client }: { client: ClientOverview }) {
 
   if (planned == null) {
     return (
-      <span className={cn('tabular-nums text-sm', !client.trainedThisWeek && 'text-amber-400')}>
+      <span className={cn('tabular-nums text-sm', !client.trainedThisWeek && 'text-caution')}>
         {done}
       </span>
     );
@@ -410,13 +410,13 @@ function ComplianceCell({ client }: { client: ClientOverview }) {
       <span
         className={cn(
           'tabular-nums text-sm font-medium',
-          behind ? 'text-amber-400' : 'text-primary',
+          behind ? 'text-caution' : 'text-positive',
         )}
       >
         {done}/{planned}
       </span>
       {client.compliancePercent != null && (
-        <span className="text-[10px] text-muted-foreground">
+        <span className="text-[11px] text-muted-foreground">
           {client.compliancePercent} %
         </span>
       )}
@@ -427,10 +427,10 @@ function ComplianceCell({ client }: { client: ClientOverview }) {
 function VolumeChange({ value }: { value: number }) {
   const Icon = value > 0 ? TrendingUp : value < 0 ? TrendingDown : null;
   const color =
-    value > 0 ? 'text-primary' : value < 0 ? 'text-muted-foreground' : 'text-muted-foreground';
+    value > 0 ? 'text-positive' : value < 0 ? 'text-muted-foreground' : 'text-muted-foreground';
 
   return (
-    <span className={cn('inline-flex items-center gap-0.5 text-[10px] font-medium', color)}>
+    <span className={cn('inline-flex items-center gap-0.5 text-[11px] font-medium', color)}>
       {Icon && <Icon className="h-3 w-3" />}
       {value > 0 ? '+' : ''}
       {value} %
@@ -447,33 +447,22 @@ function StatusBadge({
 }) {
   if (status === 'inactive') {
     return (
-      <Badge
-        variant="outline"
-        className="text-[10px] font-medium border-amber-500/30 bg-amber-500/10 text-amber-400"
-      >
-        <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-amber-400" />
+      <StatusChip variant="caution">
+        <span className="mr-0.5 inline-block h-1.5 w-1.5 rounded-full bg-caution" />
         Passiivinen
-      </Badge>
+      </StatusChip>
     );
   }
 
   return (
-    <Badge
-      variant="outline"
-      className={cn(
-        'text-[10px] font-medium',
-        trained
-          ? 'border-primary/30 bg-primary/10 text-primary'
-          : 'border-muted-foreground/30 bg-muted text-muted-foreground',
-      )}
-    >
+    <StatusChip variant={trained ? 'positive' : 'neutral'}>
       <span
         className={cn(
-          'mr-1.5 inline-block h-1.5 w-1.5 rounded-full',
-          trained ? 'bg-primary' : 'bg-muted-foreground',
+          'mr-0.5 inline-block h-1.5 w-1.5 rounded-full',
+          trained ? 'bg-positive' : 'bg-muted-foreground',
         )}
       />
       {trained ? 'Treenasi vk' : 'Ei treeniä vk'}
-    </Badge>
+    </StatusChip>
   );
 }

@@ -1,7 +1,7 @@
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { getServerUser } from '@/lib/supabase/auth';
 import Link from 'next/link';
-import { Plus, Dumbbell, Calendar, Clock } from 'lucide-react';
+import { Plus, Dumbbell, Calendar, Clock, FileSpreadsheet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -51,10 +51,21 @@ export default async function ProgramsPage() {
           <h1 className="text-3xl font-bold tracking-tight">Treeniohjelmat</h1>
           <p className="text-muted-foreground">Hallitse treenipohjia ja ohjelmoi urheilijoille.</p>
         </div>
-        <Button render={<Link href="/programs/new" />} nativeButton={false} className="bg-primary text-primary-foreground font-semibold shadow-[0_0_8px_rgba(0,255,65,0.3)]">
-            <Plus className="mr-2 h-4 w-4" />
-            Uusi ohjelma
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button render={<Link href="/programs/new" />} nativeButton={false} className="bg-primary text-primary-foreground font-semibold shadow-[0_0_8px_rgba(0,255,65,0.3)]">
+              <Plus className="mr-2 h-4 w-4" />
+              Uusi ohjelma
+          </Button>
+          <Button
+            variant="outline"
+            className="border-white/10 bg-white/[0.03]"
+            render={<Link href="/programs/new?import=1" />}
+            nativeButton={false}
+          >
+            <FileSpreadsheet className="mr-2 h-4 w-4 text-primary" />
+            Tuo Excelistä
+          </Button>
+        </div>
       </div>
 
       {!programs || programs.length === 0 ? (

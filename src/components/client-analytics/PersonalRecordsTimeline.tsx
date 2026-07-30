@@ -33,15 +33,15 @@ export default function PersonalRecordsTimeline({
         <h3 className="text-base font-semibold">Ennätykset</h3>
         <p className="text-xs text-muted-foreground mt-0.5">e1RM-parannukset aikajärjestyksessä</p>
       </div>
-      <ul className="divide-y divide-white/5">
+      <ul className="divide-y divide-line-subtle">
         {displayRecords.map((pr, index) => (
           <li key={`${pr.sessionId}-${pr.exerciseName}-${index}`}>
             <Link
               href={`/clients/${clientId}/sessions/${pr.sessionId}`}
-              className="flex items-center gap-4 px-5 py-3.5 hover:bg-white/[0.03] transition-colors"
+              className="flex items-center gap-4 px-5 py-3.5 hover:bg-surface-1 transition-colors"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20">
-                <Trophy className="h-4 w-4 text-primary" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-positive/10 ring-1 ring-positive/20">
+                <Trophy className="h-4 w-4 text-positive" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -56,7 +56,7 @@ export default function PersonalRecordsTimeline({
                 </p>
               </div>
               <div className="text-right shrink-0">
-                <p className="text-sm font-bold tabular-nums text-primary">{pr.e1rm} kg</p>
+                <p className="text-sm font-bold tabular-nums text-positive">{pr.e1rm} kg</p>
                 <p className="text-xs text-muted-foreground">
                   +{pr.improvementPercent} % ({pr.previousBest} kg)
                 </p>

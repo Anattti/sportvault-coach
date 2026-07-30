@@ -93,10 +93,10 @@ export default function ExerciseItem({
     <>
       {blocks.length > 0 && (
         <div className="hidden w-full items-center gap-2 px-2 md:flex">
-          <div className="w-8 text-center text-[10px] font-bold uppercase tracking-wider text-white/45">
+          <div className="w-8 text-center text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
             Sarja
           </div>
-          <div className="grid flex-1 grid-cols-4 gap-2 text-center text-[10px] font-bold uppercase tracking-wider text-white/45">
+          <div className="grid flex-1 grid-cols-4 gap-2 text-center text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
             <div className="min-w-[80px]">Paino</div>
             <div className="min-w-[70px]">Tavoite</div>
             <div className="min-w-[60px]">Tauko</div>
@@ -121,7 +121,7 @@ export default function ExerciseItem({
 
   const typeButtonClass = (active: boolean) =>
     cn(
-      'h-9 flex-1 rounded-md px-1 text-[10px] font-bold tracking-wider md:min-h-6 md:h-6 md:min-w-0 md:flex-none md:px-2',
+      'h-9 flex-1 rounded-md px-1 text-[11px] font-bold tracking-wider md:min-h-6 md:h-6 md:min-w-0 md:flex-none md:px-2',
       active ? 'bg-primary/20 text-primary' : 'bg-white/5 text-muted-foreground hover:text-white',
     );
 
@@ -361,7 +361,7 @@ export default function ExerciseItem({
                   type="button"
                   onClick={() => onToggleWeek(week)}
                   className={cn(
-                    'flex w-full items-center gap-2 border-b border-white/10 px-3 py-2.5 text-left transition-colors hover:bg-white/[0.08]',
+                    'flex w-full items-center gap-2 border-b border-white/10 px-3 py-2.5 text-left transition-colors hover:bg-surface-3',
                     week === activeCycleWeek ? 'bg-white/[0.08]' : 'bg-white/[0.06]',
                   )}
                   aria-expanded={!isCollapsed}
@@ -373,22 +373,25 @@ export default function ExerciseItem({
                     )}
                   />
                   <div className={cn('h-2 w-2 shrink-0 rounded-full', weekStyle.accent)} />
-                  <span className={cn('text-xs font-bold uppercase tracking-wider', weekStyle.text)}>
-                    Viikko {week}
+                  <span className="min-w-0 truncate text-xs font-bold uppercase tracking-wider">
+                    <span className={weekStyle.text}>Viikko {week}</span>
+                    {exercise.name.trim() ? (
+                      <span className="text-white/65"> {exercise.name.trim()}</span>
+                    ) : null}
                   </span>
                   {isDeload && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-orange-400">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-warning/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-warning">
                       <BatteryLow size={10} />
                       Kevennys
                     </span>
                   )}
                   {completedCount > 0 && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-400">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-positive/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-positive">
                       <CheckCircle2 size={10} />
                       Tehty{completedCount > 1 ? ` ${completedCount}` : ''}
                     </span>
                   )}
-                  <span className="ml-auto text-[10px] font-medium tabular-nums text-white/50">
+                  <span className="ml-auto text-[11px] font-medium tabular-nums text-white/50">
                     {blocks.length} {blocks.length === 1 ? 'sarja' : 'sarjaa'}
                   </span>
                 </button>
@@ -416,10 +419,13 @@ export default function ExerciseItem({
         ) : (
           <div className="space-y-2">
             {cycleWeeks > 1 && weekViewMode === 'focused' && (
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Viikko {activeCycleWeek}
+              <p className="truncate text-xs font-medium uppercase tracking-wider">
+                <span className="text-muted-foreground">Viikko {activeCycleWeek}</span>
+                {exercise.name.trim() ? (
+                  <span className="text-white/65"> {exercise.name.trim()}</span>
+                ) : null}
                 {programmedDeloads.includes(activeCycleWeek) && (
-                  <span className="ml-2 text-orange-400">Kevennys</span>
+                  <span className="ml-2 text-warning">Kevennys</span>
                 )}
               </p>
             )}

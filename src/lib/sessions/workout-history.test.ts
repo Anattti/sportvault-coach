@@ -153,6 +153,30 @@ describe('resolveDisplaySetIndex', () => {
     assert.equal(resolveDisplaySetIndex(sets, 0), 1);
     assert.equal(resolveDisplaySetIndex(sets, 1), 2);
   });
+
+  it('converts zero-based running indexes (0,1,2) to 1-based display', () => {
+    const sets = [
+      { id: '1', set_index: 0 },
+      { id: '2', set_index: 1 },
+      { id: '3', set_index: 2 },
+    ];
+
+    assert.equal(resolveDisplaySetIndex(sets, 0), 1);
+    assert.equal(resolveDisplaySetIndex(sets, 1), 2);
+    assert.equal(resolveDisplaySetIndex(sets, 2), 3);
+  });
+
+  it('keeps already 1-based indexes (1,2,3) unchanged', () => {
+    const sets = [
+      { id: '1', set_index: 1 },
+      { id: '2', set_index: 2 },
+      { id: '3', set_index: 3 },
+    ];
+
+    assert.equal(resolveDisplaySetIndex(sets, 0), 1);
+    assert.equal(resolveDisplaySetIndex(sets, 1), 2);
+    assert.equal(resolveDisplaySetIndex(sets, 2), 3);
+  });
 });
 
 describe('buildExerciseHistory', () => {

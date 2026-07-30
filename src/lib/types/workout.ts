@@ -37,6 +37,8 @@ export interface ExerciseCategory {
 
 export type WeekViewMode = 'focused' | 'all';
 
+export type AddWeekMode = 'copy' | 'empty';
+
 export interface HistorySetPayload {
   weight: string;
   reps: string;
@@ -63,4 +65,38 @@ export interface ExerciseNameSuggestion {
   name: string;
   sessionCount: number;
   lastDate: string;
+}
+
+export interface ParseIssue {
+  row: number;
+  column?: string;
+  message: string;
+}
+
+export interface ImportedProgram {
+  exercises: ExerciseData[];
+  cycleWeeks: number;
+  programmedDeloads: number[];
+  programName?: string;
+  workoutType?: string;
+  notes?: string;
+}
+
+export interface ProgramSnapshot {
+  programName: string;
+  workoutType: string;
+  notes: string;
+  cycleWeeks: number;
+  deloadCycle: number;
+  programmedDeloads: number[];
+  exercises: ExerciseData[];
+}
+
+export interface ReplaceProgramPayload {
+  exercises: ExerciseData[];
+  cycleWeeks: number;
+  programmedDeloads?: number[];
+  programName?: string;
+  workoutType?: string;
+  notes?: string;
 }

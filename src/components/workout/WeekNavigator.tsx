@@ -1,10 +1,19 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { BatteryLow, CheckCircle2, Copy, Layers, LayoutList, Pin, PinOff } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  BatteryLow,
+  CheckCircle2,
+  Copy,
+  Layers,
+  LayoutList,
+  Pin,
+  PinOff,
+  Plus,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { WeekViewMode } from '@/lib/types/workout';
+import { AddWeekMode, WeekViewMode } from '@/lib/types/workout';
 import CopyWeekDialog from '@/components/workout/CopyWeekDialog';
 
 const WEEK_NAV_PINNED_KEY = 'sportvault-coach-week-nav-pinned';
@@ -39,6 +48,7 @@ interface Props {
   setSyncSetsAcrossWeeks: (val: boolean) => void;
   completedWeekCounts?: Record<number, number>;
   onCopyWeek: (fromWeek: number, toWeek: number) => void;
+  onAddWeek: (mode: AddWeekMode) => void;
 }
 
 export default function WeekNavigator({
@@ -54,14 +64,24 @@ export default function WeekNavigator({
   setSyncSetsAcrossWeeks,
   completedWeekCounts,
   onCopyWeek,
+  onAddWeek,
 }: Props) {
   const [pinned, setPinned] = useState(false);
+  const [copyPreviousWeek, setCopyPreviousWeek] = useState(false);
+  const activeWeekRef = useRef<HTMLButtonElement>(null);
+  const showFullControls = cycleWeeks > 1;
 
   useEffect(() => {
     setPinned(readWeekNavPinnedPreference());
   }, []);
 
-  if (cycleWeeks <= 1) return null;
+  useEffect(() => {
+    activeWeekRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
+  }, [activeCycleWeek, cycleWeeks]);
 
   const toggleDeload = (week: number) => {
     if (programmedDeloads.includes(week)) {
@@ -73,54 +93,49 @@ export default function WeekNavigator({
 
   const activeWeekIsDeload = programmedDeloads.includes(activeCycleWeek);
 
-  return (
-    <div
-      className={cn(
-        'z-0 space-y-3 rounded-2xl border border-white/10 bg-background/95 p-3 backdrop-blur-sm md:p-4',
-        pinned && 'lg:sticky lg:-top-6 lg:z-10 xl:-top-8',
-      )}
-    >
-      {/* Viikot — aina oma rivi, ei päällekkäisyyksiä */}
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {Array.from({ length: cycleWeeks }).map((_, i) => {
-          const week = i + 1;
-          const isActive = activeCycleWeek === week;
-          const isDeload = programmedDeloads.includes(week);
-          const completedCount = completedWeekCounts?.[week] ?? 0;
+  const weekPills = (
+    <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {Array.from({ length: cycleWeeks }).map((_, i) => {
+        const week = i + 1;
+        const isActive = activeCycleWeek === week;
+        const isDeload = programmedDeloads.includes(week);
+        const completedCount = completedWeekCounts?.[week] ?? 0;
 
-          return (
-            <div key={week} className="group relative shrink-0">
-              <button
-                type="button"
-                onClick={() => setActiveCycleWeek(week)}
-                className={cn(
-                  'flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 transition-all',
-                  isActive
-                    ? 'border-primary bg-primary font-bold text-black'
-                    : 'border-white/10 bg-[#111] text-muted-foreground hover:bg-[#222]',
-                )}
-              >
-                {isDeload && (
-                  <BatteryLow
-                    size={14}
-                    className={isActive ? 'text-black' : 'text-orange-400'}
-                  />
-                )}
-                <span className="text-sm font-bold">Vko {week}</span>
-                {completedCount > 0 && (
-                  <span
-                    className={cn(
-                      'inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide',
-                      isActive
-                        ? 'bg-black/15 text-black'
-                        : 'bg-emerald-500/15 text-emerald-400',
-                    )}
-                  >
-                    <CheckCircle2 size={10} />
-                    Tehty{completedCount > 1 ? ` ${completedCount}` : ''}
-                  </span>
-                )}
-              </button>
+        return (
+          <div key={week} className="group relative shrink-0">
+            <button
+              type="button"
+              ref={isActive ? activeWeekRef : undefined}
+              onClick={() => setActiveCycleWeek(week)}
+              className={cn(
+                'flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 transition-all',
+                isActive
+                  ? 'border-primary bg-primary font-bold text-black'
+                  : 'border-line bg-elevated text-muted-foreground hover:bg-surface-3',
+              )}
+            >
+              {isDeload && (
+                <BatteryLow
+                  size={14}
+                  className={isActive ? 'text-black' : 'text-warning'}
+                />
+              )}
+              <span className="text-sm font-bold">Vko {week}</span>
+              {completedCount > 0 && (
+                <span
+                  className={cn(
+                    'inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide',
+                    isActive
+                      ? 'bg-black/15 text-black'
+                      : 'bg-positive/15 text-positive',
+                  )}
+                >
+                  <CheckCircle2 size={10} />
+                  Tehty{completedCount > 1 ? ` ${completedCount}` : ''}
+                </span>
+              )}
+            </button>
+            {showFullControls && (
               <button
                 type="button"
                 onClick={(e) => {
@@ -134,7 +149,7 @@ export default function WeekNavigator({
                   'absolute -right-1 -top-1 flex items-center justify-center rounded-full border transition-colors',
                   'h-7 w-7 max-lg:opacity-100 lg:h-5 lg:w-5',
                   isDeload
-                    ? 'border-orange-400/50 bg-orange-500/20 text-orange-400 opacity-100'
+                    ? 'border-warning/50 bg-warning/20 text-warning opacity-100'
                     : 'border-white/10 bg-black/80 text-muted-foreground lg:opacity-0 lg:group-hover:opacity-100',
                 )}
                 aria-label={
@@ -145,10 +160,65 @@ export default function WeekNavigator({
               >
                 <BatteryLow size={12} />
               </button>
-            </div>
-          );
-        })}
+            )}
+          </div>
+        );
+      })}
+
+      <div className="flex shrink-0 items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => onAddWeek(copyPreviousWeek ? 'copy' : 'empty')}
+          className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-dashed border-primary/40 bg-primary/5 px-4 py-2 text-primary transition-all hover:bg-primary/10"
+          aria-label={
+            copyPreviousWeek
+              ? `Lisää viikko (kopioi viikko ${cycleWeeks})`
+              : 'Lisää viikko (tyhjä)'
+          }
+        >
+          <Plus size={16} />
+          <span className="text-sm font-bold">Lisää viikko</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setCopyPreviousWeek((current) => !current)}
+          aria-pressed={copyPreviousWeek}
+          title={
+            copyPreviousWeek
+              ? 'Kopiointi päällä: uusi viikko kopioidaan edellisestä'
+              : 'Kopiointi pois: uusi viikko lisätään tyhjänä'
+          }
+          aria-label="Kopioi edellinen viikko uuteen"
+          className={cn(
+            'flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold transition-all',
+            copyPreviousWeek
+              ? 'border-primary/40 bg-primary/15 text-primary'
+              : 'border-white/10 bg-white/[0.03] text-muted-foreground hover:text-foreground',
+          )}
+        >
+          <Copy className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Kopioi edellinen</span>
+        </button>
       </div>
+    </div>
+  );
+
+  if (!showFullControls) {
+    return (
+      <div className="z-0 space-y-3 rounded-2xl border border-white/10 bg-background/95 p-3 backdrop-blur-sm md:p-4">
+        {weekPills}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={cn(
+        'z-0 space-y-3 rounded-2xl border border-white/10 bg-background/95 p-3 backdrop-blur-sm md:p-4',
+        pinned && 'lg:sticky lg:-top-6 lg:z-10 xl:-top-8',
+      )}
+    >
+      {weekPills}
 
       <button
         type="button"
@@ -156,7 +226,7 @@ export default function WeekNavigator({
         className={cn(
           'flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-colors lg:hidden',
           activeWeekIsDeload
-            ? 'border-orange-400/30 bg-orange-500/10 text-orange-400'
+            ? 'border-warning/30 bg-warning/10 text-warning'
             : 'border-white/10 bg-white/[0.03] text-muted-foreground',
         )}
       >
@@ -166,7 +236,6 @@ export default function WeekNavigator({
           : `Merkitse viikko ${activeCycleWeek} kevennysviikoksi`}
       </button>
 
-      {/* Toiminnot — oma rivi, flex-wrap */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex rounded-lg bg-white/5 p-0.5 ring-1 ring-white/8">
           <button
@@ -244,7 +313,7 @@ export default function WeekNavigator({
             ? `Automaattinen kevennys: joka ${deloadCycle}. viikko`
             : 'Ei automaattista kevennysjaksoa'}
           {programmedDeloads.length > 0 && (
-            <span className="ml-1 text-orange-400/80">
+            <span className="ml-1 text-warning/80">
               · Merkitty: vko {programmedDeloads.join(', ')}
             </span>
           )}

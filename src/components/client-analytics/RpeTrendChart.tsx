@@ -10,6 +10,11 @@ import {
   YAxis,
 } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  chartColors,
+  chartTooltipStyle,
+  chartTickStyle,
+} from '@/lib/charts/theme';
 import { WeeklyMetricPoint } from '@/types';
 
 interface RpeTrendChartProps {
@@ -20,7 +25,7 @@ export default function RpeTrendChart({ data }: RpeTrendChartProps) {
   const chartData = data.filter((d) => d.value > 0);
 
   return (
-    <Card className="glass-panel border-white/8">
+    <Card className="glass-panel border-line-subtle">
       <CardHeader>
         <CardTitle>RPE-trendi</CardTitle>
         <CardDescription>Keskimääräinen koettu rasitus viikoittain</CardDescription>
@@ -34,33 +39,27 @@ export default function RpeTrendChart({ data }: RpeTrendChartProps) {
           <div className="h-[220px] w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <LineChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.08)" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartColors.grid} />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 12 }}
+                  tick={{ ...chartTickStyle, fontSize: 12 }}
                 />
                 <YAxis
                   domain={[0, 10]}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 12 }}
+                  tick={{ ...chartTickStyle, fontSize: 12 }}
                 />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#121212',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    borderRadius: '8px',
-                  }}
-                />
+                <Tooltip contentStyle={chartTooltipStyle} />
                 <Line
                   type="monotone"
                   dataKey="value"
                   name="RPE"
-                  stroke="rgba(255,165,0,0.9)"
+                  stroke={chartColors.warning}
                   strokeWidth={2}
-                  dot={{ fill: 'rgba(255,165,0,0.9)', r: 3 }}
+                  dot={{ fill: chartColors.warning, r: 3 }}
                 />
               </LineChart>
             </ResponsiveContainer>

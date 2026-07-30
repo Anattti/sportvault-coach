@@ -15,7 +15,7 @@ interface RecentActivityFeedProps {
 export default function RecentActivityFeed({ sessions, clientId }: RecentActivityFeedProps) {
   if (sessions.length === 0) {
     return (
-      <Card className="bg-card border-border">
+      <Card className="bg-card border-line">
         <CardContent className="flex flex-col items-center justify-center p-8 text-center text-muted-foreground">
           <Dumbbell className="h-8 w-8 mb-2 opacity-20" />
           <p>Ei aiempia treenejä</p>
@@ -25,22 +25,22 @@ export default function RecentActivityFeed({ sessions, clientId }: RecentActivit
   }
 
   return (
-    <Card className="bg-card border-border">
+    <Card className="bg-card border-line">
       <CardHeader>
-        <CardTitle className="text-lg">Viimeisimmät treenit</CardTitle>
+        <CardTitle className="text-lg text-muted-strong">Viimeisimmät treenit</CardTitle>
       </CardHeader>
       <CardContent className="p-0">
-        <ul className="divide-y divide-border">
+        <ul className="divide-y divide-line-subtle">
           {sessions.map((session) => (
             <li key={session.id}>
               <Link
                 href={`/clients/${clientId}/sessions/${session.id}`}
-                className="block hover:bg-muted/50 transition-colors p-4"
+                className="block hover:bg-surface-1 transition-colors p-4"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center min-w-0 gap-3">
-                    <div className="bg-primary/10 p-2 rounded-full shrink-0">
-                      <Activity className="h-4 w-4 text-primary" />
+                    <div className="bg-surface-2 p-2 rounded-full shrink-0">
+                      <Activity className="h-4 w-4 text-muted-foreground" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
@@ -81,8 +81,8 @@ export default function RecentActivityFeed({ sessions, clientId }: RecentActivit
                       {session.totalVolume.toLocaleString('fi-FI')} kg
                     </div>
                     {session.rpeAverage != null && (
-                      <div className="flex items-center text-xs text-muted-foreground bg-accent/10 px-1.5 rounded">
-                        <Flame className="h-3 w-3 mr-1 text-accent" />
+                      <div className="flex items-center text-xs text-muted-foreground bg-warning/10 px-1.5 rounded">
+                        <Flame className="h-3 w-3 mr-1 text-warning" />
                         RPE {session.rpeAverage.toFixed(1)}
                       </div>
                     )}

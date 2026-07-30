@@ -31,6 +31,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
+  --color-muted-strong: var(--muted-strong);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
@@ -40,6 +41,23 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-elevated: var(--elevated);
+
+  /* Semantic data colors */
+  --color-positive: var(--positive);
+  --color-caution: var(--caution);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+  --color-info: var(--info);
+
+  /* Surface & line scale */
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-zebra: var(--zebra);
+  --color-line-subtle: var(--line-subtle);
+  --color-line: var(--line);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -57,37 +75,54 @@
   --card-foreground: #ffffff;
   --popover: #1a1a1a;
   --popover-foreground: #ffffff;
-  
-  /* Primary: SportVault Neon Green */
+  --elevated: #121212;
+
+  /* Primary: SportVault Neon Green — brand / interactive only */
   --primary: #00FF41;
   --primary-foreground: #000000;
-  
+
   --secondary: #262626;
   --secondary-foreground: #ffffff;
-  
+
   --muted: #262626;
-  --muted-foreground: rgba(255, 255, 255, 0.5);
-  
+  --muted-foreground: rgba(255, 255, 255, 0.6);
+  --muted-strong: rgba(255, 255, 255, 0.75);
+
   /* Accent: slightly dim green for highlights */
   --accent: rgba(0, 255, 65, 0.1);
   --accent-foreground: #00FF41;
-  
-  /* Destructive: iOS Red */
+
+  /* Destructive: errors & destructive actions */
   --destructive: #FF453A;
   --destructive-foreground: #ffffff;
-  
+
+  /* Semantic data palette */
+  --positive: #34D399;
+  --caution: #FBBF24;
+  --warning: #FB923C;
+  --critical: #F87171;
+  --info: #38BDF8;
+
+  /* Surface & line scale */
+  --surface-1: rgba(255, 255, 255, 0.03);
+  --surface-2: rgba(255, 255, 255, 0.055);
+  --surface-3: rgba(255, 255, 255, 0.09);
+  --zebra: rgba(255, 255, 255, 0.035);
+  --line-subtle: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.12);
+
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.1);
   --ring: rgba(0, 255, 65, 0.5);
-  
+
   --chart-1: #00FF41;
-  --chart-2: #00f3ff;
-  --chart-3: #ffea00;
-  --chart-4: #ff9100;
-  --chart-5: #bf5af2;
-  
+  --chart-2: #38BDF8;
+  --chart-3: #FBBF24;
+  --chart-4: #FB923C;
+  --chart-5: #34D399;
+
   --radius: 0.75rem;
-  
+
   --sidebar: #0a0a0a;
   --sidebar-foreground: #ffffff;
   --sidebar-primary: #00FF41;
@@ -106,15 +141,28 @@
   --card-foreground: #ffffff;
   --popover: #1a1a1a;
   --popover-foreground: #ffffff;
+  --elevated: #121212;
   --primary: #00FF41;
   --primary-foreground: #000000;
   --secondary: #262626;
   --secondary-foreground: #ffffff;
   --muted: #262626;
-  --muted-foreground: rgba(255, 255, 255, 0.5);
+  --muted-foreground: rgba(255, 255, 255, 0.6);
+  --muted-strong: rgba(255, 255, 255, 0.75);
   --accent: rgba(0, 255, 65, 0.1);
   --accent-foreground: #00FF41;
   --destructive: #FF453A;
+  --positive: #34D399;
+  --caution: #FBBF24;
+  --warning: #FB923C;
+  --critical: #F87171;
+  --info: #38BDF8;
+  --surface-1: rgba(255, 255, 255, 0.03);
+  --surface-2: rgba(255, 255, 255, 0.055);
+  --surface-3: rgba(255, 255, 255, 0.09);
+  --zebra: rgba(255, 255, 255, 0.035);
+  --line-subtle: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.12);
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.1);
   --ring: rgba(0, 255, 65, 0.5);
@@ -149,15 +197,14 @@
     box-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
   }
   .glass-panel {
-    background-color: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: var(--surface-1);
+    border: 1px solid var(--line-subtle);
     backdrop-filter: blur(12px);
   }
   .glass-panel-hover:hover {
-    background-color: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.12);
+    background-color: var(--surface-2);
+    border-color: var(--line);
   }
-
 }
 
 /* Minimum touch targets on mobile (44×44px per Apple HIG / WCAG) */

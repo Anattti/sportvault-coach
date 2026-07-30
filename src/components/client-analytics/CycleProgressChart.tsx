@@ -10,6 +10,11 @@ import {
   YAxis,
 } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  chartColors,
+  chartTooltipStyle,
+  chartTickStyle,
+} from '@/lib/charts/theme';
 import { CycleProgressPoint } from '@/types';
 import { format } from 'date-fns';
 import { fi } from 'date-fns/locale';
@@ -26,7 +31,7 @@ export default function CycleProgressChart({ data }: CycleProgressChartProps) {
   }));
 
   return (
-    <Card className="glass-panel border-white/8">
+    <Card className="glass-panel border-line-subtle">
       <CardHeader>
         <CardTitle>Jakson eteneminen</CardTitle>
         <CardDescription>Ohjelman viikko treenien aikajärjestyksessä</CardDescription>
@@ -40,33 +45,27 @@ export default function CycleProgressChart({ data }: CycleProgressChartProps) {
           <div className="h-[200px] w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <LineChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.08)" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartColors.grid} />
                 <XAxis
                   dataKey="displayDate"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 11 }}
+                  tick={chartTickStyle}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 12 }}
+                  tick={{ ...chartTickStyle, fontSize: 12 }}
                   allowDecimals={false}
                 />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#121212',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    borderRadius: '8px',
-                  }}
-                />
+                <Tooltip contentStyle={chartTooltipStyle} />
                 <Line
                   type="stepAfter"
                   dataKey="cycleWeek"
                   name="Viikko"
-                  stroke="rgba(0,255,65,0.8)"
+                  stroke={chartColors.info}
                   strokeWidth={2}
-                  dot={{ fill: 'rgba(0,255,65,0.8)', r: 3 }}
+                  dot={{ fill: chartColors.info, r: 3 }}
                 />
               </LineChart>
             </ResponsiveContainer>

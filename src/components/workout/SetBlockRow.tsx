@@ -17,7 +17,7 @@ interface Props {
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
-    <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-white/45">
+    <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
       {children}
     </span>
   );
@@ -73,7 +73,7 @@ export default function SetBlockRow({ block, index, updateBlock, removeBlock }: 
   return (
     <div className="w-full">
       {/* Mobile: card layout */}
-      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 md:hidden">
+      <div className="rounded-xl border border-line bg-surface-1 p-3 md:hidden">
         <div className="mb-3 flex items-center justify-between">
           <span className="text-sm font-bold text-white/60">Sarja {index + 1}</span>
           {actionButtons}

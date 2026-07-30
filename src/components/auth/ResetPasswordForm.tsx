@@ -68,13 +68,13 @@ export function ResetPasswordForm() {
 
   return (
     <div className="min-h-screen flex flex-col justify-center items-center p-4 bg-black relative overflow-hidden">
-      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-[#00FF41]/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-[#00FF41]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="w-full max-w-md mx-auto space-y-8 z-10 relative">
         <div className="text-center space-y-2 flex flex-col items-center">
           <div className="flex items-center justify-center gap-1">
-            <h1 className="text-3xl font-bold tracking-tighter text-[#00FF41]">
+            <h1 className="text-3xl font-bold tracking-tighter text-primary">
               SportVault Coach
             </h1>
             <PulsingLogo width={28} height={28} />
@@ -84,7 +84,7 @@ export function ResetPasswordForm() {
 
         <motion.div
           layout
-          className="bg-[#121212] border border-white/5 rounded-2xl p-6 shadow-xl overflow-hidden glass-panel"
+          className="bg-elevated border border-white/5 rounded-2xl p-6 shadow-xl overflow-hidden glass-panel"
           transition={{ type: 'spring', bounce: 0, duration: 0.4 }}
         >
           <form onSubmit={onSubmit} className="space-y-5">
@@ -92,7 +92,7 @@ export function ResetPasswordForm() {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-sm rounded-xl"
+                className="p-3 bg-destructive/10 border border-destructive/20 text-destructive text-sm rounded-xl"
               >
                 {error}
               </motion.div>
@@ -103,7 +103,7 @@ export function ResetPasswordForm() {
                 Uusi salasana
               </Label>
               <div className="relative group">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-[#00FF41] transition-colors duration-300" size={18} />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-primary transition-colors duration-300" size={18} />
                 <Input
                   id="password"
                   type="password"
@@ -114,8 +114,8 @@ export function ResetPasswordForm() {
                   minLength={6}
                   disabled={isLoading}
                   className={cn(
-                    'pl-10 bg-[#1A1A1A] border-white/5 h-12 transition-all duration-300 text-white placeholder:text-white/20 rounded-xl',
-                    'focus:border-[#00FF41]/50 focus:bg-[#202020] focus:ring-0 outline-none'
+                    'pl-10 bg-card border-white/5 h-12 transition-all duration-300 text-white placeholder:text-white/20 rounded-xl',
+                    'focus:border-primary/50 focus:bg-surface-3 focus:ring-0 outline-none'
                   )}
                 />
               </div>
@@ -126,7 +126,7 @@ export function ResetPasswordForm() {
                 Vahvista salasana
               </Label>
               <div className="relative group">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-[#00FF41] transition-colors duration-300" size={18} />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-primary transition-colors duration-300" size={18} />
                 <Input
                   id="confirmPassword"
                   type="password"
@@ -137,15 +137,15 @@ export function ResetPasswordForm() {
                   minLength={6}
                   disabled={isLoading}
                   className={cn(
-                    'pl-10 bg-[#1A1A1A] border-white/5 h-12 transition-all duration-300 text-white placeholder:text-white/20 rounded-xl',
-                    'focus:border-[#00FF41]/50 focus:bg-[#202020] focus:ring-0 outline-none'
+                    'pl-10 bg-card border-white/5 h-12 transition-all duration-300 text-white placeholder:text-white/20 rounded-xl',
+                    'focus:border-primary/50 focus:bg-surface-3 focus:ring-0 outline-none'
                   )}
                 />
               </div>
             </div>
 
             <Button
-              className="w-full h-12 mt-4 bg-[#00FF41] hover:bg-[#00FF41]/90 text-black font-bold text-base tracking-wide transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,65,0.2)] rounded-xl"
+              className="w-full h-12 mt-4 bg-primary hover:bg-primary/90 text-black font-bold text-base tracking-wide transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,65,0.2)] rounded-xl"
               disabled={isLoading}
               type="submit"
             >

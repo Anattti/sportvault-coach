@@ -7,8 +7,8 @@ interface ExerciseProgressTableProps {
 }
 
 function TrendIcon({ trend }: { trend: ExerciseProgressRow['trend'] }) {
-  if (trend === 'up') return <TrendingUp className="h-4 w-4 text-primary" />;
-  if (trend === 'down') return <TrendingDown className="h-4 w-4 text-destructive" />;
+  if (trend === 'up') return <TrendingUp className="h-4 w-4 text-positive" />;
+  if (trend === 'down') return <TrendingDown className="h-4 w-4 text-critical" />;
   return <Minus className="h-4 w-4 text-muted-foreground" />;
 }
 
@@ -39,7 +39,7 @@ export default function ExerciseProgressTable({ exercises }: ExerciseProgressTab
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-white/8 text-left text-xs uppercase tracking-wider text-muted-foreground">
+            <tr className="border-b border-white/8 text-left text-xs uppercase tracking-wider text-muted-strong">
               <th className="px-5 py-3 font-medium">Liike</th>
               <th className="px-3 py-3 font-medium text-right">Treenit</th>
               <th className="px-3 py-3 font-medium text-right">Nykyinen</th>
@@ -48,9 +48,9 @@ export default function ExerciseProgressTable({ exercises }: ExerciseProgressTab
               <th className="px-5 py-3 font-medium text-right">Trendi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-line-subtle">
             {exercises.map((row) => (
-              <tr key={row.exerciseName} className="hover:bg-white/[0.02] transition-colors">
+              <tr key={row.exerciseName} className="hover:bg-surface-1 transition-colors">
                 <td className="px-5 py-3.5 font-medium text-foreground">{row.exerciseName}</td>
                 <td className="px-3 py-3.5 text-right tabular-nums text-muted-foreground">
                   {row.sessionCount}
@@ -64,8 +64,8 @@ export default function ExerciseProgressTable({ exercises }: ExerciseProgressTab
                 <td
                   className={cn(
                     'px-3 py-3.5 text-right tabular-nums font-medium',
-                    row.changePercent != null && row.changePercent > 0 && 'text-primary',
-                    row.changePercent != null && row.changePercent < 0 && 'text-destructive',
+                    row.changePercent != null && row.changePercent > 0 && 'text-positive',
+                    row.changePercent != null && row.changePercent < 0 && 'text-critical',
                     row.changePercent == null && 'text-muted-foreground',
                   )}
                 >

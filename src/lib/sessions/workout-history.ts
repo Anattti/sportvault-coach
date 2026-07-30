@@ -178,11 +178,17 @@ export function resolveDisplaySetIndex(
   sets: Array<{ set_index: number | null }>,
   index: number,
 ): number {
-  const usesZeroBased = sets.every((set) => (set.set_index ?? 0) === 0);
-  if (usesZeroBased) return index + 1;
-
   const raw = sets[index]?.set_index;
-  if (raw == null || raw === 0) return index + 1;
+  if (raw == null) return index + 1;
+
+  // All zeros (or missing) — fall back to positional 1-based indexing.
+  const allZero = sets.every((set) => (set.set_index ?? 0) === 0);
+  if (allZero) return index + 1;
+
+  // Any zero means the sequence is 0-based (e.g. 0,1,2).
+  const usesZeroBased = sets.some((set) => set.set_index === 0);
+  if (usesZeroBased) return raw + 1;
+
   return raw;
 }
 

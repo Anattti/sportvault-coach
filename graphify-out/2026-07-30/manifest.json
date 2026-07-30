@@ -1,0 +1,1317 @@
+{
+  "20260604_coach_system.sql": {
+    "mtime": 1780559662.389022,
+    "ast_hash": "a844628338641f5950088ef701606420",
+    "semantic_hash": ""
+  },
+  "components.json": {
+    "mtime": 1780559571.366101,
+    "ast_hash": "fc5c9e9a7b93eeb2f7b4e1ce0959e4a6",
+    "semantic_hash": ""
+  },
+  "eslint.config.mjs": {
+    "mtime": 1780559194.014413,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": ""
+  },
+  "next.config.ts": {
+    "mtime": 1785417557.98039,
+    "ast_hash": "576344c66f73dac4987b9f07bc55e406",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1785417706.8615308,
+    "ast_hash": "9e8caa1bdd26f832f4f28905aaded339",
+    "semantic_hash": ""
+  },
+  "postcss.config.mjs": {
+    "mtime": 1780559194.0147107,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": ""
+  },
+  "skills-lock.json": {
+    "mtime": 1780645962.3047433,
+    "ast_hash": "bf7447c050b64ffe91b040aefeed6865",
+    "semantic_hash": ""
+  },
+  "src/app/(auth)/layout.tsx": {
+    "mtime": 1780650539.6817942,
+    "ast_hash": "32eb73125fa09806ac5b397b38385150",
+    "semantic_hash": ""
+  },
+  "src/app/(auth)/login/page.tsx": {
+    "mtime": 1780650249.3692966,
+    "ast_hash": "03bfdc4569b1806a1c3576fe59e74311",
+    "semantic_hash": ""
+  },
+  "src/app/(auth)/onboarding/page.tsx": {
+    "mtime": 1780662590.501136,
+    "ast_hash": "9dfa3b0c8a04f9f4470785fc667946a9",
+    "semantic_hash": ""
+  },
+  "src/app/(auth)/register/page.tsx": {
+    "mtime": 1780650251.4449317,
+    "ast_hash": "67990dc2e2462e584ac149efb6183766",
+    "semantic_hash": ""
+  },
+  "src/app/(auth)/reset-password/page.tsx": {
+    "mtime": 1780663299.5368686,
+    "ast_hash": "a077ce98459a124ea39b4fd034ca3df6",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/[id]/analytics/page.tsx": {
+    "mtime": 1780731786.8910425,
+    "ast_hash": "6630e566bbcd146ef50ada109a341556",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/[id]/layout.tsx": {
+    "mtime": 1781182298.1588318,
+    "ast_hash": "7b8630e9c42bac2ca2b92886624751c7",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/[id]/loading.tsx": {
+    "mtime": 1781182323.018827,
+    "ast_hash": "f9bf4ceb3ef6ee0c296414bb68eaa945",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/[id]/page.tsx": {
+    "mtime": 1785410350.0054348,
+    "ast_hash": "0ac7680a630ebaf3f6a98fb8f3f1d59d",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/[id]/programs/[workoutId]/edit/page.tsx": {
+    "mtime": 1781007484.9415534,
+    "ast_hash": "d6ce8316029c6a57017e3926fa5559fc",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/[id]/programs/new/loading.tsx": {
+    "mtime": 1781182324.85756,
+    "ast_hash": "6ed0d31cb468baae305c091a4f0b898f",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/[id]/programs/new/page.tsx": {
+    "mtime": 1785417804.5299003,
+    "ast_hash": "3088455927ac58cd4cecc9c0dfa8d16c",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/[id]/programs/page.tsx": {
+    "mtime": 1785417875.2945025,
+    "ast_hash": "b1da1cdc4ea63b134bd996ac0c7599e8",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/[id]/sessions/[sessionId]/page.tsx": {
+    "mtime": 1781007484.9693851,
+    "ast_hash": "81637eb2a4f7a72b9a1ee8418467eed2",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/[id]/sessions/page.tsx": {
+    "mtime": 1781007484.4171917,
+    "ast_hash": "bdb97f49be80c60c9714d5be618b0648",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/[id]/sessions/workout/[workoutId]/page.tsx": {
+    "mtime": 1780938215.3747542,
+    "ast_hash": "aac73be4e212b0edcc37b37f2c9aaee8",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/loading.tsx": {
+    "mtime": 1781182323.0321846,
+    "ast_hash": "a89ca48e5f6de5c83d682d9f2ed11105",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/clients/page.tsx": {
+    "mtime": 1781182340.9999564,
+    "ast_hash": "ae0dd460077dbc3e747f84bf950d2613",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/layout.tsx": {
+    "mtime": 1781182296.2975101,
+    "ast_hash": "ec2d8014b04189db583f7e372b19770a",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/page.tsx": {
+    "mtime": 1781182339.3517947,
+    "ast_hash": "a8b8d5720f33a199f1d7e72230b75787",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/programs/[id]/edit/page.tsx": {
+    "mtime": 1781192558.8583186,
+    "ast_hash": "76384b3ed56443eb6d1fe3583ef8850f",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/programs/loading.tsx": {
+    "mtime": 1781182323.0652978,
+    "ast_hash": "89e1996a8179fa53fb3fcaf2b0befd27",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/programs/new/page.tsx": {
+    "mtime": 1785417823.1895978,
+    "ast_hash": "6cbb9afbc31aea55b1e6e8ccbea5f1cb",
+    "semantic_hash": ""
+  },
+  "src/app/(dashboard)/programs/page.tsx": {
+    "mtime": 1785417822.9133422,
+    "ast_hash": "1731aef2bf6a298bd06ee8353c0e48c7",
+    "semantic_hash": ""
+  },
+  "src/app/actions/notifications.ts": {
+    "mtime": 1780728743.285771,
+    "ast_hash": "fa4542135e16982f26cd89e4fdd0c988",
+    "semantic_hash": ""
+  },
+  "src/app/auth/callback/route.ts": {
+    "mtime": 1780665612.5901442,
+    "ast_hash": "4e7462bf0ebc33d85122d30b8280cbe4",
+    "semantic_hash": ""
+  },
+  "src/app/auth/confirm/route.ts": {
+    "mtime": 1780665614.7173572,
+    "ast_hash": "ad05242c1dff22370ec1d903ab3b5dc7",
+    "semantic_hash": ""
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1780933216.2619126,
+    "ast_hash": "a822f32cbc13c44d36e53a2fd2ea0636",
+    "semantic_hash": ""
+  },
+  "src/components/analytics/E1RMChart.tsx": {
+    "mtime": 1785409754.7010157,
+    "ast_hash": "075306456145a7e14651b7ec107c01dd",
+    "semantic_hash": ""
+  },
+  "src/components/analytics/VolumeChart.tsx": {
+    "mtime": 1785409758.2019005,
+    "ast_hash": "e8f064e1d93b6cd78503201399b1e6ae",
+    "semantic_hash": ""
+  },
+  "src/components/auth/AuthForm.tsx": {
+    "mtime": 1785410360.7660356,
+    "ast_hash": "e58919f1bb95efcf2210211f3803f309",
+    "semantic_hash": ""
+  },
+  "src/components/auth/OnboardingForm.tsx": {
+    "mtime": 1780662590.24709,
+    "ast_hash": "a6049ae38b0004fe1b9e771dac913ef4",
+    "semantic_hash": ""
+  },
+  "src/components/auth/ResetPasswordForm.tsx": {
+    "mtime": 1785410360.7695696,
+    "ast_hash": "8c8cbf4f6bfda63cdea1e6bbcc588122",
+    "semantic_hash": ""
+  },
+  "src/components/client-analytics/AdherenceSummaryCard.tsx": {
+    "mtime": 1780731779.4268546,
+    "ast_hash": "e672c0773126489273544445ae2ffb24",
+    "semantic_hash": ""
+  },
+  "src/components/client-analytics/AdherenceSummaryCompact.tsx": {
+    "mtime": 1780935252.1467185,
+    "ast_hash": "12b273ed2701f092a8f180861dc8f604",
+    "semantic_hash": ""
+  },
+  "src/components/client-analytics/ComplianceChart.tsx": {
+    "mtime": 1785409767.6800942,
+    "ast_hash": "6f8ecebe71d8f66f1493c3de0e576b44",
+    "semantic_hash": ""
+  },
+  "src/components/client-analytics/CycleProgressChart.tsx": {
+    "mtime": 1785409772.0069287,
+    "ast_hash": "8078f5b403666480b84771c80c7b0a35",
+    "semantic_hash": ""
+  },
+  "src/components/client-analytics/DevelopmentHero.tsx": {
+    "mtime": 1785410357.4711788,
+    "ast_hash": "816c0593864a02492d15d9670b29a458",
+    "semantic_hash": ""
+  },
+  "src/components/client-analytics/ExerciseProgressTable.tsx": {
+    "mtime": 1785410153.666017,
+    "ast_hash": "bd2c15729f28e0fba1bd1e992825070a",
+    "semantic_hash": ""
+  },
+  "src/components/client-analytics/LoadCharts.tsx": {
+    "mtime": 1785409771.8991463,
+    "ast_hash": "cf44ce033668f0f0fbddac0f58b48af3",
+    "semantic_hash": ""
+  },
+  "src/components/client-analytics/MultiE1RMCharts.tsx": {
+    "mtime": 1780731781.2474816,
+    "ast_hash": "401c62003a2f58aa6cdcdd9ca81784a9",
+    "semantic_hash": ""
+  },
+  "src/components/client-analytics/PeriodSelector.tsx": {
+    "mtime": 1780731782.1277585,
+    "ast_hash": "0b5fca24996c45379837e70b4eda3c06",
+    "semantic_hash": ""
+  },
+  "src/components/client-analytics/PersonalRecordsTimeline.tsx": {
+    "mtime": 1785410155.5299616,
+    "ast_hash": "dc80aca31a1e3d9f67d65ea4b6694024",
+    "semantic_hash": ""
+  },
+  "src/components/client-analytics/RpeTrendChart.tsx": {
+    "mtime": 1785409762.4794288,
+    "ast_hash": "74bd9e3a707d16c0da0e4cd1e1839244",
+    "semantic_hash": ""
+  },
+  "src/components/clients/ClientAttentionBanner.tsx": {
+    "mtime": 1785409960.9719224,
+    "ast_hash": "3d8b884e78810ef6e487cb54608f27b4",
+    "semantic_hash": ""
+  },
+  "src/components/clients/ClientList.tsx": {
+    "mtime": 1785410011.3366013,
+    "ast_hash": "4f982a274936c6de5ca5196b70f1c7c5",
+    "semantic_hash": ""
+  },
+  "src/components/clients/ClientNotesDialog.tsx": {
+    "mtime": 1780656297.115794,
+    "ast_hash": "fa91f47e67cece919fa086c187d7eae6",
+    "semantic_hash": ""
+  },
+  "src/components/clients/ClientProfileHeader.tsx": {
+    "mtime": 1785410020.9901958,
+    "ast_hash": "8ec52e23843993b22315e864db28c73c",
+    "semantic_hash": ""
+  },
+  "src/components/clients/ClientStatusMenu.tsx": {
+    "mtime": 1780934180.1482527,
+    "ast_hash": "1de582e6a80e5f48f717544fa3952e4c",
+    "semantic_hash": ""
+  },
+  "src/components/clients/InviteClientDialog.tsx": {
+    "mtime": 1780656304.9949884,
+    "ast_hash": "e6e62c1b5c6a7900665b406486ae59ef",
+    "semantic_hash": ""
+  },
+  "src/components/clients/PendingInvitations.tsx": {
+    "mtime": 1780656805.7384987,
+    "ast_hash": "03a30e1cbbfd00c4e4f1a9c076b537cc",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/AttentionBanner.tsx": {
+    "mtime": 1785409960.9769766,
+    "ast_hash": "cdd064e7566cdc65498466d6ada450c6",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/AttentionClientsList.tsx": {
+    "mtime": 1785409955.2328455,
+    "ast_hash": "9de12cb6aea16cc853a7916afeec68fb",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/ClientSummaryTable.tsx": {
+    "mtime": 1785410031.087698,
+    "ast_hash": "51b8cd8b3d9f9a0c24ae40bf3fc3e101",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/CoachActivityFeed.tsx": {
+    "mtime": 1785409998.6330447,
+    "ast_hash": "b3c5ce3d4e84d7899074a85873c20e5f",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/DashboardEmptyState.tsx": {
+    "mtime": 1780728596.0595841,
+    "ast_hash": "e28ec1f0bec2de61c3d4866f23ee8fde",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/DashboardWeeklyChart.tsx": {
+    "mtime": 1785409810.0970047,
+    "ast_hash": "9f98576d2116637796ddfd7760ff9e2a",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/KpiCard.tsx": {
+    "mtime": 1785410361.6846,
+    "ast_hash": "467598260d0a3173322a2ae758428711",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/NewWorkoutsBanner.tsx": {
+    "mtime": 1780728771.3318028,
+    "ast_hash": "166bc1abde17bef8223c1a7be76d5328",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/RecentActivityFeed.tsx": {
+    "mtime": 1785410003.870804,
+    "ast_hash": "cc2a82703650fb400c0c4acb8cde3e13",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/RecentPrsCard.tsx": {
+    "mtime": 1785410007.472378,
+    "ast_hash": "03f94842517b21f47de39e35088e75e9",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/VolumeSpikeBanner.tsx": {
+    "mtime": 1785410348.7563095,
+    "ast_hash": "cf47be093678290a3928f2336b1d3563",
+    "semantic_hash": ""
+  },
+  "src/components/layout/MobileSidebar.tsx": {
+    "mtime": 1785409821.6104105,
+    "ast_hash": "2f2280de94ef2a8d16a4b74a698b4b4d",
+    "semantic_hash": ""
+  },
+  "src/components/layout/NotificationBell.tsx": {
+    "mtime": 1785410216.9578233,
+    "ast_hash": "9ae51a50bba1192b2f4a5a41af844507",
+    "semantic_hash": ""
+  },
+  "src/components/layout/Sidebar.tsx": {
+    "mtime": 1785410218.1808608,
+    "ast_hash": "6c082610cf78217da34e8f795a44d2f6",
+    "semantic_hash": ""
+  },
+  "src/components/layout/Topbar.tsx": {
+    "mtime": 1785409821.617592,
+    "ast_hash": "0c7845af5a6048dffb04f42d1e830e7d",
+    "semantic_hash": ""
+  },
+  "src/components/loading/PulsingLogo.tsx": {
+    "mtime": 1780650190.4083986,
+    "ast_hash": "f25b154582ba0467d9a065426c31dcb8",
+    "semantic_hash": ""
+  },
+  "src/components/programs/ActiveProgramCard.tsx": {
+    "mtime": 1785410187.2933285,
+    "ast_hash": "5b3445024c8f885979ff9f0989c09bf1",
+    "semantic_hash": ""
+  },
+  "src/components/programs/AssignProgramDialog.tsx": {
+    "mtime": 1780656830.333679,
+    "ast_hash": "5a62927ced58e8f2ac7cf3a304ffbf5a",
+    "semantic_hash": ""
+  },
+  "src/components/programs/ClientProgramCard.tsx": {
+    "mtime": 1785410188.035662,
+    "ast_hash": "4cc63d4d915132cb4d444bbb5c9a6578",
+    "semantic_hash": ""
+  },
+  "src/components/programs/CycleWeekIndicator.tsx": {
+    "mtime": 1785410187.2520244,
+    "ast_hash": "11eb89409aedcfa0d5fe33a3f19c1775",
+    "semantic_hash": ""
+  },
+  "src/components/programs/DeleteClientProgramButton.tsx": {
+    "mtime": 1781013752.492114,
+    "ast_hash": "78261bb779713830fa78a1b8f37518af",
+    "semantic_hash": ""
+  },
+  "src/components/programs/WorkoutUpdateMeta.tsx": {
+    "mtime": 1780766367.451968,
+    "ast_hash": "0eaf73fa42b4687cee4fad3353497dc3",
+    "semantic_hash": ""
+  },
+  "src/components/sessions/CoachNoteEditor.tsx": {
+    "mtime": 1780765965.8201985,
+    "ast_hash": "cd7749feda4bd411e78f3da81c4844ac",
+    "semantic_hash": ""
+  },
+  "src/components/sessions/ExercisePicker.tsx": {
+    "mtime": 1785409977.2093358,
+    "ast_hash": "0251d5357b3a9fa2f676ed510f68bbf2",
+    "semantic_hash": ""
+  },
+  "src/components/sessions/ExerciseSessionTimeline.tsx": {
+    "mtime": 1785409939.6771932,
+    "ast_hash": "dc47dc342553c772afa8ed164337dfdb",
+    "semantic_hash": ""
+  },
+  "src/components/sessions/RpeBadge.tsx": {
+    "mtime": 1785409838.9070468,
+    "ast_hash": "8fd64bb8c6cba458c341cb1223c1637d",
+    "semantic_hash": ""
+  },
+  "src/components/sessions/SessionCycleBadge.tsx": {
+    "mtime": 1785409915.0419888,
+    "ast_hash": "64be50584db1aec5c14175d115c4c655",
+    "semantic_hash": ""
+  },
+  "src/components/sessions/SessionDetail.tsx": {
+    "mtime": 1785409971.8741598,
+    "ast_hash": "b393f4301bb44ea80975c46ff2de249a",
+    "semantic_hash": ""
+  },
+  "src/components/sessions/SessionHistoryList.tsx": {
+    "mtime": 1785409949.1895156,
+    "ast_hash": "be79f58a95b728ed24b26ec08972253b",
+    "semantic_hash": ""
+  },
+  "src/components/sessions/SessionNoteIcons.tsx": {
+    "mtime": 1785410365.9070501,
+    "ast_hash": "108eaa776ce95bac99f1a59f3f45ff05",
+    "semantic_hash": ""
+  },
+  "src/components/sessions/WorkoutHistoryHero.tsx": {
+    "mtime": 1780940720.9938438,
+    "ast_hash": "4ac766494aff81046b094a6e591c3193",
+    "semantic_hash": ""
+  },
+  "src/components/sessions/WorkoutHistoryTimeline.tsx": {
+    "mtime": 1785409900.9002607,
+    "ast_hash": "f4aac3c87e6f31f984806b7f29aec3f3",
+    "semantic_hash": ""
+  },
+  "src/components/sessions/WorkoutProgramPicker.tsx": {
+    "mtime": 1785409977.2174134,
+    "ast_hash": "73d0e7164e831438643eed0bfc6d693b",
+    "semantic_hash": ""
+  },
+  "src/components/ui/avatar.tsx": {
+    "mtime": 1780560221.6778846,
+    "ast_hash": "8b41492907a73176027427a3f0fd2302",
+    "semantic_hash": ""
+  },
+  "src/components/ui/badge.tsx": {
+    "mtime": 1780560545.799022,
+    "ast_hash": "e4ec840217040d5630ee6ed7213a1d72",
+    "semantic_hash": ""
+  },
+  "src/components/ui/button.tsx": {
+    "mtime": 1780933227.1625261,
+    "ast_hash": "ed1ba1a49bc86c3f2e96995db632a249",
+    "semantic_hash": ""
+  },
+  "src/components/ui/card.tsx": {
+    "mtime": 1780560221.6038191,
+    "ast_hash": "77a10bd948ca424972a28e704a3df604",
+    "semantic_hash": ""
+  },
+  "src/components/ui/dialog.tsx": {
+    "mtime": 1780560545.925428,
+    "ast_hash": "d9618a63d34473ec512321cc12d43692",
+    "semantic_hash": ""
+  },
+  "src/components/ui/dropdown-menu.tsx": {
+    "mtime": 1780560221.7647293,
+    "ast_hash": "e6107cbb2088437e76a858f75b5a0280",
+    "semantic_hash": ""
+  },
+  "src/components/ui/input.tsx": {
+    "mtime": 1780560221.5389292,
+    "ast_hash": "0607b02d99a2e92f9509223f36ccc6ec",
+    "semantic_hash": ""
+  },
+  "src/components/ui/label.tsx": {
+    "mtime": 1780560221.570681,
+    "ast_hash": "a70440da86bfc6a07f15197cca48cb08",
+    "semantic_hash": ""
+  },
+  "src/components/ui/popover.tsx": {
+    "mtime": 1780561252.8979356,
+    "ast_hash": "3cb9c412624579717c4ad67965d80a1c",
+    "semantic_hash": ""
+  },
+  "src/components/ui/select.tsx": {
+    "mtime": 1780561252.8185477,
+    "ast_hash": "ab95f478cb74d1906b07425c15b124cc",
+    "semantic_hash": ""
+  },
+  "src/components/ui/separator.tsx": {
+    "mtime": 1780560221.6375206,
+    "ast_hash": "3de2dca3e47ab29c4b1f632671545628",
+    "semantic_hash": ""
+  },
+  "src/components/ui/sheet.tsx": {
+    "mtime": 1780560221.813295,
+    "ast_hash": "43ad8bec991f7a28d2aa22d4f374e6b7",
+    "semantic_hash": ""
+  },
+  "src/components/ui/skeleton.tsx": {
+    "mtime": 1781182322.792565,
+    "ast_hash": "8713889f545cad41d07ed07a1faac4ad",
+    "semantic_hash": ""
+  },
+  "src/components/ui/table.tsx": {
+    "mtime": 1785409849.2112746,
+    "ast_hash": "283f514684c44aa843d99bbc6fbab9ff",
+    "semantic_hash": ""
+  },
+  "src/components/ui/textarea.tsx": {
+    "mtime": 1780561037.404962,
+    "ast_hash": "d448d2a90e48542e51b93a1189127bf2",
+    "semantic_hash": ""
+  },
+  "src/components/ui/toast.tsx": {
+    "mtime": 1780656291.0426846,
+    "ast_hash": "de0dac20adf5b4799d9e612ee50e8728",
+    "semantic_hash": ""
+  },
+  "src/components/workout/CopyWeekDialog.tsx": {
+    "mtime": 1781008587.5586724,
+    "ast_hash": "66a0dc9c5f7e8c784a2d8021beed4f5b",
+    "semantic_hash": ""
+  },
+  "src/components/workout/CreateWorkoutSidebar.tsx": {
+    "mtime": 1785415416.4777484,
+    "ast_hash": "a9d88b17120001e07f679f55fdd9ac5b",
+    "semantic_hash": ""
+  },
+  "src/components/workout/ExerciseItem.tsx": {
+    "mtime": 1785413483.9101894,
+    "ast_hash": "b3e39eee9dd8432d14d369dbc3f14852",
+    "semantic_hash": ""
+  },
+  "src/components/workout/ExerciseList.tsx": {
+    "mtime": 1785413483.7198882,
+    "ast_hash": "a2b4f93a8987639666ef5c5c1020adfb",
+    "semantic_hash": ""
+  },
+  "src/components/workout/ExerciseNameAutocomplete.tsx": {
+    "mtime": 1785410211.4399726,
+    "ast_hash": "0616977de4d42061488b07fa4e09618e",
+    "semantic_hash": ""
+  },
+  "src/components/workout/PlanningHistoryPanel.tsx": {
+    "mtime": 1781192585.98424,
+    "ast_hash": "6aeb8283b207a03559ab9b8d0315277c",
+    "semantic_hash": ""
+  },
+  "src/components/workout/ProgramSettingsStrip.tsx": {
+    "mtime": 1785415414.365953,
+    "ast_hash": "782426c9fb962f04ed98e9c75f49961a",
+    "semantic_hash": ""
+  },
+  "src/components/workout/ResizableHistoryAside.tsx": {
+    "mtime": 1781182318.3502343,
+    "ast_hash": "ecc8392a6853bcc0b3442ece557094c3",
+    "semantic_hash": ""
+  },
+  "src/components/workout/SetBlockRow.tsx": {
+    "mtime": 1785410206.407558,
+    "ast_hash": "f4c265d8c5a5ac5b8d7fb68008ae2696",
+    "semantic_hash": ""
+  },
+  "src/components/workout/StepperNumberInput.tsx": {
+    "mtime": 1781211561.4760244,
+    "ast_hash": "39950ac50a82b01c6b916fd15d9290d9",
+    "semantic_hash": ""
+  },
+  "src/components/workout/WeekNavigator.tsx": {
+    "mtime": 1785415441.364926,
+    "ast_hash": "0eeeb21fecc2448214908d2cbf73c090",
+    "semantic_hash": ""
+  },
+  "src/components/workout/WorkoutBuilder.tsx": {
+    "mtime": 1785417695.1331987,
+    "ast_hash": "2cc0cc70ce3f64715b3b7435209bbabe",
+    "semantic_hash": ""
+  },
+  "src/components/workout/WorkoutPlanner.tsx": {
+    "mtime": 1785417796.9153285,
+    "ast_hash": "d4b650df10e7ad4920cfbd78afedc392",
+    "semantic_hash": ""
+  },
+  "src/config/navigation.ts": {
+    "mtime": 1780730777.5740407,
+    "ast_hash": "bf9e02ac601d78e15089f9c095bb6a8b",
+    "semantic_hash": ""
+  },
+  "src/lib/analytics.ts": {
+    "mtime": 1780560039.5088656,
+    "ast_hash": "f92abf821fda37a78c9ad1408d606fe1",
+    "semantic_hash": ""
+  },
+  "src/lib/client-analytics/adherence.ts": {
+    "mtime": 1781013740.384262,
+    "ast_hash": "bf2141cec63df6c51dea043a9cbd9e1c",
+    "semantic_hash": ""
+  },
+  "src/lib/client-analytics/compliance-history.ts": {
+    "mtime": 1780731729.6147194,
+    "ast_hash": "fd86b5045be73a0690a092cd2aab6e48",
+    "semantic_hash": ""
+  },
+  "src/lib/client-analytics/load.ts": {
+    "mtime": 1780731744.263227,
+    "ast_hash": "0a8884d0e0b48b0141aa9af1f4400728",
+    "semantic_hash": ""
+  },
+  "src/lib/client-analytics/progress.ts": {
+    "mtime": 1780731752.6882827,
+    "ast_hash": "722b992d2b38eb262d61b9722e4827f8",
+    "semantic_hash": ""
+  },
+  "src/lib/client-analytics/queries.ts": {
+    "mtime": 1781182273.7639654,
+    "ast_hash": "3548874c8541af2accd296571af78afb",
+    "semantic_hash": ""
+  },
+  "src/lib/client-analytics/summary.ts": {
+    "mtime": 1781013754.2576709,
+    "ast_hash": "fd07dada09d2a9e6e5a15d892f623bba",
+    "semantic_hash": ""
+  },
+  "src/lib/client-analytics/types.ts": {
+    "mtime": 1781182684.7009037,
+    "ast_hash": "565e2ab928205f5e925360e1f17dd927",
+    "semantic_hash": ""
+  },
+  "src/lib/clients/attention.ts": {
+    "mtime": 1780940724.7636893,
+    "ast_hash": "6a09de9aabd5c327b04077859aecb83c",
+    "semantic_hash": ""
+  },
+  "src/lib/coach/clients.ts": {
+    "mtime": 1781192558.3429716,
+    "ast_hash": "28130f683a1c5ec66509e1785bdbb9db",
+    "semantic_hash": ""
+  },
+  "src/lib/dashboard/compliance.ts": {
+    "mtime": 1780729773.550987,
+    "ast_hash": "cf79b86e3e684993ff7204d3ffa5e2de",
+    "semantic_hash": ""
+  },
+  "src/lib/dashboard/metrics.ts": {
+    "mtime": 1780729561.9467645,
+    "ast_hash": "c2d69d4278b0a0e601c49ccc89e20ed6",
+    "semantic_hash": ""
+  },
+  "src/lib/dashboard/notifications.ts": {
+    "mtime": 1781182304.023735,
+    "ast_hash": "78fa7b388895934fe778d352795be918",
+    "semantic_hash": ""
+  },
+  "src/lib/dashboard/progress.ts": {
+    "mtime": 1780731879.621291,
+    "ast_hash": "294eb3f5efcc9712925d1f44230a07c5",
+    "semantic_hash": ""
+  },
+  "src/lib/dashboard/queries.ts": {
+    "mtime": 1781182337.7198522,
+    "ast_hash": "4ed15a81fbe34795ad04a97a828fb286",
+    "semantic_hash": ""
+  },
+  "src/lib/dates/fi.ts": {
+    "mtime": 1780953516.479978,
+    "ast_hash": "8c7471750f82e8e52862748e1677a056",
+    "semantic_hash": ""
+  },
+  "src/lib/invite.ts": {
+    "mtime": 1780656288.8452795,
+    "ast_hash": "85afdd4a768d31c198a793de803feed0",
+    "semantic_hash": ""
+  },
+  "src/lib/programs/cycle-status.test.ts": {
+    "mtime": 1780764910.9631815,
+    "ast_hash": "3d63cc9fe6a8885ff656476e6d87aff6",
+    "semantic_hash": ""
+  },
+  "src/lib/programs/cycle-status.ts": {
+    "mtime": 1780764910.9440084,
+    "ast_hash": "f646ddd8b41e7563b786ec13a9c5dc94",
+    "semantic_hash": ""
+  },
+  "src/lib/rpe.ts": {
+    "mtime": 1785409724.6850832,
+    "ast_hash": "4883bb9a256ca41e4365ad4fa56e482e",
+    "semantic_hash": ""
+  },
+  "src/lib/sessions/exercise-history.ts": {
+    "mtime": 1781007485.0894778,
+    "ast_hash": "203a2dfc019227528be746c615ed654f",
+    "semantic_hash": ""
+  },
+  "src/lib/sessions/format.ts": {
+    "mtime": 1781183028.1410236,
+    "ast_hash": "4997d2059de472cd5cd8b6fff7bbb44a",
+    "semantic_hash": ""
+  },
+  "src/lib/sessions/queries.ts": {
+    "mtime": 1785407566.3426425,
+    "ast_hash": "49d93bd4ff038d0832a54a6d54af1c66",
+    "semantic_hash": ""
+  },
+  "src/lib/sessions/workout-history.test.ts": {
+    "mtime": 1785407573.805109,
+    "ast_hash": "859b216be4b84f04322a2c5ba5fe9569",
+    "semantic_hash": ""
+  },
+  "src/lib/sessions/workout-history.ts": {
+    "mtime": 1785407563.8415573,
+    "ast_hash": "cea8db8969a27f76931537137dd45670",
+    "semantic_hash": ""
+  },
+  "src/lib/sessions/workout-programs.ts": {
+    "mtime": 1781007485.042397,
+    "ast_hash": "e107bb8cbc21303c75ca2ef4f41d1ef9",
+    "semantic_hash": ""
+  },
+  "src/lib/site-url.ts": {
+    "mtime": 1780665245.506916,
+    "ast_hash": "ede38ba0c6e88aa0fdc58f096ef109c8",
+    "semantic_hash": ""
+  },
+  "src/lib/supabase/auth.ts": {
+    "mtime": 1781182293.0650065,
+    "ast_hash": "5dc66a59e4334d019bb18aaa96e36aed",
+    "semantic_hash": ""
+  },
+  "src/lib/supabase/client.ts": {
+    "mtime": 1780665609.5271988,
+    "ast_hash": "4eee5b8490d4779dc823058870e95d97",
+    "semantic_hash": ""
+  },
+  "src/lib/supabase/env.ts": {
+    "mtime": 1780665609.5322933,
+    "ast_hash": "99b641fe98f540186284826fede4fdbd",
+    "semantic_hash": ""
+  },
+  "src/lib/supabase/server.ts": {
+    "mtime": 1781182294.2244344,
+    "ast_hash": "6a4760a12ec48745338d30c79385e485",
+    "semantic_hash": ""
+  },
+  "src/lib/types/workout.ts": {
+    "mtime": 1785417574.141822,
+    "ast_hash": "9ee209e7ec0ef86b336de050021f21f8",
+    "semantic_hash": ""
+  },
+  "src/lib/utils.ts": {
+    "mtime": 1780559578.993908,
+    "ast_hash": "5a6fd53fdcf2be529e9cc0b718fde352",
+    "semantic_hash": ""
+  },
+  "src/lib/workout/cycle-week-styles.ts": {
+    "mtime": 1785409727.3672729,
+    "ast_hash": "c3f62cb3fae14cf7f551e91aa52f6cad",
+    "semantic_hash": ""
+  },
+  "src/lib/workouts/duration.ts": {
+    "mtime": 1781182288.071173,
+    "ast_hash": "07d9f9f1a47f0547e633029a903cbce6",
+    "semantic_hash": ""
+  },
+  "src/lib/workouts/exercise-suggestions.ts": {
+    "mtime": 1781180631.6929233,
+    "ast_hash": "59bbee47e2e5f92e1d3c1526713ad9e4",
+    "semantic_hash": ""
+  },
+  "src/lib/workouts/history-payload.ts": {
+    "mtime": 1781180939.806149,
+    "ast_hash": "39a8fab3a4184eacbf2ef78747a11f6f",
+    "semantic_hash": ""
+  },
+  "src/lib/workouts/set-blocks.ts": {
+    "mtime": 1785415448.9924366,
+    "ast_hash": "149ff56ac8834c9c902c041069622035",
+    "semantic_hash": ""
+  },
+  "src/lib/workouts/types.ts": {
+    "mtime": 1780730986.2305837,
+    "ast_hash": "0617efcccf00e48ed5ee955520e1f0c8",
+    "semantic_hash": ""
+  },
+  "src/lib/workouts/update-meta.ts": {
+    "mtime": 1780766366.9563713,
+    "ast_hash": "69da1dd08511f3a2029dda423b3b2f62",
+    "semantic_hash": ""
+  },
+  "src/proxy.ts": {
+    "mtime": 1781182295.4061494,
+    "ast_hash": "81eb5a0ff271dd38a0b1ab94c3ff69e0",
+    "semantic_hash": ""
+  },
+  "src/types/index.ts": {
+    "mtime": 1785407553.0675695,
+    "ast_hash": "3f91ecc435b87d992613e8da36a8b2d7",
+    "semantic_hash": ""
+  },
+  "src/types/supabase.ts": {
+    "mtime": 1780766397.6353283,
+    "ast_hash": "926dcd0814bb286dcd61da78c6417a4d",
+    "semantic_hash": ""
+  },
+  "supabase/.temp/linked-project.json": {
+    "mtime": 1780649488.182204,
+    "ast_hash": "92d46056a09f74565ae0162d4f8eed22",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20260604_handle_coach_registration.sql": {
+    "mtime": 1780565767.5483243,
+    "ast_hash": "678427f136057261338d7c56fc8be689",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20260605_add_notes_to_exercises_and_sets.sql": {
+    "mtime": 1780648838.404169,
+    "ast_hash": "a45aada1b642ed742390992d3ebda070",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20260606120000_coach_managed_workouts.sql": {
+    "mtime": 1780660275.342379,
+    "ast_hash": "bdd9795e8f217435386eba16985870ed",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20260606130000_coach_invitation_rpcs.sql": {
+    "mtime": 1780660278.4911778,
+    "ast_hash": "67cda347f4c5cb0fb55303b9e8ad1375",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20260606140000_coach_workout_security.sql": {
+    "mtime": 1780660283.532768,
+    "ast_hash": "0395c944e1df0e477dedfb5099144901",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20260607120000_activate_coach_profile.sql": {
+    "mtime": 1780662552.1557565,
+    "ast_hash": "e32fcecce413a7204c941e7c6bc4a184",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20260608120000_workout_update_metadata.sql": {
+    "mtime": 1780766538.6705003,
+    "ast_hash": "d42ce1a96134be12fb481661804bee89",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1780559194.015923,
+    "ast_hash": "ee17fd1c97c735e9f3564e3f5251f125",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/SKILL.md": {
+    "mtime": 1780645939.6228986,
+    "ast_hash": "0e83cd89e695d39b0cf5bf50d067c838",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/async-patterns.md": {
+    "mtime": 1780645939.6230237,
+    "ast_hash": "96115ce1f0df17ddae6b8608e85d3c68",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/bundling.md": {
+    "mtime": 1780645939.6262352,
+    "ast_hash": "cc2f969a0fd4d87ad4f41d0cfbc9fe97",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/data-patterns.md": {
+    "mtime": 1780645939.6239614,
+    "ast_hash": "b00c953f4e2f7f9c913be52ce7c51924",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/debug-tricks.md": {
+    "mtime": 1780645939.6240847,
+    "ast_hash": "cb785c49cd1610990efbc7a539985318",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/directives.md": {
+    "mtime": 1780645939.6264715,
+    "ast_hash": "d6543b3ccdd8a86a4e2b71bb4fdf9821",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/error-handling.md": {
+    "mtime": 1780645939.6236763,
+    "ast_hash": "8c9a7bfd44c372f0d7a4624a0a9bd04c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/file-conventions.md": {
+    "mtime": 1780645939.6235518,
+    "ast_hash": "86af86859274a99a2eb921795451381e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/font.md": {
+    "mtime": 1780645939.6233206,
+    "ast_hash": "6a80f011459f5fb1c2ec8711d89cc65e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/functions.md": {
+    "mtime": 1780645939.6234465,
+    "ast_hash": "3c4b13044e8a6625203e4e9f4a6b35a3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/hydration-error.md": {
+    "mtime": 1780645939.6263607,
+    "ast_hash": "bad50adfc79190c6b1c212af375fde1f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/image.md": {
+    "mtime": 1780645939.6243408,
+    "ast_hash": "127df20d2ec3f23dbe75347c055f356f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/metadata.md": {
+    "mtime": 1780645939.6257396,
+    "ast_hash": "92f3fd585c4b2f82aff01c8b2a3474f8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/parallel-routes.md": {
+    "mtime": 1780645939.6268196,
+    "ast_hash": "e9cc6b644e1d00369bb55b80e016b3b2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/route-handlers.md": {
+    "mtime": 1780645939.6242156,
+    "ast_hash": "c449d9de455bce9b156df994c7904084",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/rsc-boundaries.md": {
+    "mtime": 1780645939.6255832,
+    "ast_hash": "735b898e15bf1a4ec4a6313f2776b30b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/runtime-selection.md": {
+    "mtime": 1780645939.6265936,
+    "ast_hash": "ef0d567f857c739fa3671b1e0b572c1c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/scripts.md": {
+    "mtime": 1780645939.6258602,
+    "ast_hash": "6a0c4705252de702c5633315616b5695",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/self-hosting.md": {
+    "mtime": 1780645939.6261096,
+    "ast_hash": "6cc13ead1302de3a2165e1e1f4959bfa",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-best-practices/suspense-boundaries.md": {
+    "mtime": 1780645939.6259725,
+    "ast_hash": "75bf7135ce762d0d662d0f0b432922ca",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-cache-components/SKILL.md": {
+    "mtime": 1780645939.632031,
+    "ast_hash": "5ea6b7def5cd711c23fdbc30b9347be1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/next-upgrade/SKILL.md": {
+    "mtime": 1780645939.6534278,
+    "ast_hash": "59641ccd6b0d736fe79e390e109edc5d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/SKILL.md": {
+    "mtime": 1780645962.2780485,
+    "ast_hash": "0e31e4a19cccde79afd7fee73982a158",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/_contributing.md": {
+    "mtime": 1780645962.280114,
+    "ast_hash": "19edd365b47667a9b81108cacfd75775",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/_sections.md": {
+    "mtime": 1780645962.2800817,
+    "ast_hash": "7cc4829a3718c745dfdbec554c30485f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/_template.md": {
+    "mtime": 1780645962.2801452,
+    "ast_hash": "384ee769a417d3001e81d81b139acbf6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/advanced-full-text-search.md": {
+    "mtime": 1780645962.2802289,
+    "ast_hash": "f32a27eab306ad2a29db0a2a8a55b03c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/advanced-jsonb-indexing.md": {
+    "mtime": 1780645962.2804806,
+    "ast_hash": "5b4fbcc451879892d366fa02194bb536",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/conn-idle-timeout.md": {
+    "mtime": 1780645962.280259,
+    "ast_hash": "c73ea45eecdb007786cd3b3e08e31640",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/conn-limits.md": {
+    "mtime": 1780645962.2802985,
+    "ast_hash": "59025fe12439048e81296f28feca4ce1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/conn-pooling.md": {
+    "mtime": 1780645962.280415,
+    "ast_hash": "8561b805a5e0bdfa348840266861de66",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/conn-prepared-statements.md": {
+    "mtime": 1780645962.2804918,
+    "ast_hash": "fe941145678825d273baac1fe66d4dce",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/data-batch-inserts.md": {
+    "mtime": 1780645962.2805176,
+    "ast_hash": "75a4e92f80b90818221fae51f8b994f1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/data-n-plus-one.md": {
+    "mtime": 1780645962.2805753,
+    "ast_hash": "4fc111bb51121f5181910b3759061ada",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/data-pagination.md": {
+    "mtime": 1780645962.2808905,
+    "ast_hash": "0e9b3211df99b3d35f7083c984b03ccb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/data-upsert.md": {
+    "mtime": 1780645962.2808063,
+    "ast_hash": "51a26138848f5fec547cd56b9bcb33d4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/lock-advisory.md": {
+    "mtime": 1780645962.2807,
+    "ast_hash": "3f3523b7b0a812a6906f92a6610a5a9b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/lock-deadlock-prevention.md": {
+    "mtime": 1780645962.2807465,
+    "ast_hash": "07eae98867b47074d82528df59d2135e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/lock-short-transactions.md": {
+    "mtime": 1780645962.2808459,
+    "ast_hash": "aea973297ac14bba2586a2ff57fd8ff7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/lock-skip-locked.md": {
+    "mtime": 1780645962.2811115,
+    "ast_hash": "26e9bd402801299afce06ee506a9f864",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/monitor-explain-analyze.md": {
+    "mtime": 1780645962.2809796,
+    "ast_hash": "93d5998318098652ac380cd354718924",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/monitor-pg-stat-statements.md": {
+    "mtime": 1780645962.281091,
+    "ast_hash": "ee51d9586cf18c848563799c14dcc638",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/monitor-vacuum-analyze.md": {
+    "mtime": 1780645962.2811015,
+    "ast_hash": "e3d1e4f8831a37bdb1c7f364b911f7a6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/query-composite-indexes.md": {
+    "mtime": 1780645962.2811522,
+    "ast_hash": "bd959891036289cfaf3d54e49599b2d0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/query-covering-indexes.md": {
+    "mtime": 1780645962.281227,
+    "ast_hash": "5e62afcfe9289405caec1f32f351dd29",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/query-index-types.md": {
+    "mtime": 1780645962.2812533,
+    "ast_hash": "ef0d4ad9d1eb0466a0bde542ade59de2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/query-missing-indexes.md": {
+    "mtime": 1780645962.2813027,
+    "ast_hash": "1bd5f85a9c930219dd479825986bd6ad",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/query-partial-indexes.md": {
+    "mtime": 1780645962.2815986,
+    "ast_hash": "a6c64f9136f8a7880e53df3e259d90c9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/schema-constraints.md": {
+    "mtime": 1780645962.2815006,
+    "ast_hash": "e7362385f5b79c28f5e495d7c45a7a52",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/schema-data-types.md": {
+    "mtime": 1780645962.281458,
+    "ast_hash": "a10f1ec17bd499622d9201af3d00e0d4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/schema-foreign-key-indexes.md": {
+    "mtime": 1780645962.2816832,
+    "ast_hash": "6bc02b38edd88e56c89bab863f5c789b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/schema-lowercase-identifiers.md": {
+    "mtime": 1780645962.2814953,
+    "ast_hash": "1df2eae336d542d365f99abdfa968367",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/schema-partitioning.md": {
+    "mtime": 1780645962.28182,
+    "ast_hash": "e95568857288b614ba0d4b8cd1b4fb72",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/schema-primary-keys.md": {
+    "mtime": 1780645962.2816663,
+    "ast_hash": "63412819d632d8cbe39f14630e5de085",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/security-privileges.md": {
+    "mtime": 1780645962.2817783,
+    "ast_hash": "212beb5d93e7c02cb61c95e117af3aaa",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/security-rls-basics.md": {
+    "mtime": 1780645962.2818573,
+    "ast_hash": "2349e490ff266b1c2b81a2368c054baa",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/references/security-rls-performance.md": {
+    "mtime": 1780645962.2818582,
+    "ast_hash": "6c87b7d050ba714a95a2b88eb0b6caf0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase-postgres-best-practices/skills/supabase-postgres-best-practices/CHANGELOG.md": {
+    "mtime": 1780645962.2821448,
+    "ast_hash": "e9eb47de17d05022af7abe449c473ac0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase/SKILL.md": {
+    "mtime": 1780645962.3001587,
+    "ast_hash": "24a2e7ad2c7e071f98c021cd4c32bccf",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase/assets/feedback-issue-template.md": {
+    "mtime": 1780645962.300031,
+    "ast_hash": "a38bcf7c09794faf287d91a992830b47",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase/references/skill-feedback.md": {
+    "mtime": 1780645962.3000941,
+    "ast_hash": "38a53e95ded880782190ddf2f2810317",
+    "semantic_hash": ""
+  },
+  ".agents/skills/supabase/skills/supabase/CHANGELOG.md": {
+    "mtime": 1780645962.3002982,
+    "ast_hash": "9e2c7d3d54777512d88a6a2383d166e8",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1780559297.3395355,
+    "ast_hash": "9e09241799026ac05be315a2f0b50055",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1780559297.3396738,
+    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1780564634.189993,
+    "ast_hash": "e23d966396787020328898d6c031f2fa",
+    "semantic_hash": ""
+  },
+  "design_search.txt": {
+    "mtime": 1780643141.2424273,
+    "ast_hash": "0233034a827d6c13dff72967da2c9991",
+    "semantic_hash": ""
+  },
+  "public/assets/image/icon-192x192.png": {
+    "mtime": 1763372199.0721757,
+    "ast_hash": "5b513b401d5065dafcaf091a8d4d76ef",
+    "semantic_hash": ""
+  },
+  "public/assets/image/icon-512x512.png": {
+    "mtime": 1763372207.8719683,
+    "ast_hash": "cf78a236754e6d63dd279bbf0118b192",
+    "semantic_hash": ""
+  },
+  "public/assets/image/splash-icon.png": {
+    "mtime": 1768687992.0542607,
+    "ast_hash": "99b2424b681c88e6401170a30a36dfe5",
+    "semantic_hash": ""
+  },
+  "public/file.svg": {
+    "mtime": 1780559194.014414,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": ""
+  },
+  "public/globe.svg": {
+    "mtime": 1780559194.0151215,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": ""
+  },
+  "public/next.svg": {
+    "mtime": 1780559194.0151815,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": ""
+  },
+  "public/vercel.svg": {
+    "mtime": 1780559194.0152576,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": ""
+  },
+  "public/window.svg": {
+    "mtime": 1780559194.0153494,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": ""
+  },
+  "src/components/ui/metric-cell.tsx": {
+    "mtime": 1785409794.7018394,
+    "ast_hash": "1da354311b1487337131ab1e4d153700",
+    "semantic_hash": ""
+  },
+  "src/components/ui/status-chip.tsx": {
+    "mtime": 1785409794.374482,
+    "ast_hash": "74b30b4536f6630e0e0ce1aa85bc2bae",
+    "semantic_hash": ""
+  },
+  "src/lib/attention-styles.ts": {
+    "mtime": 1785410448.7331924,
+    "ast_hash": "991eac07e499e846d9b84f430d4f15bd",
+    "semantic_hash": ""
+  },
+  "src/lib/charts/theme.ts": {
+    "mtime": 1785409740.9070275,
+    "ast_hash": "132a411a3d7f69a4158f2ccdacc9f08b",
+    "semantic_hash": ""
+  },
+  "docs/design-system.md": {
+    "mtime": 1785410386.2593129,
+    "ast_hash": "c59aa55bcdabb737d2957ae6767a3f0f",
+    "semantic_hash": ""
+  },
+  "src/components/workout/CycleWeeksInput.tsx": {
+    "mtime": 1785415433.9531581,
+    "ast_hash": "63f2363ce1a8c49cd163ec2c8f1977e6",
+    "semantic_hash": ""
+  },
+  "src/lib/workouts/set-blocks.test.ts": {
+    "mtime": 1785415466.628608,
+    "ast_hash": "8f4a5618a8abf67163ebe4f6818ab274",
+    "semantic_hash": ""
+  },
+  "src/app/api/programs/excel/export/route.ts": {
+    "mtime": 1785417647.9508452,
+    "ast_hash": "b1e691064caca9cbfac82ebfcec28f3e",
+    "semantic_hash": ""
+  },
+  "src/app/api/programs/excel/import/route.ts": {
+    "mtime": 1785417648.4823425,
+    "ast_hash": "0c2c22a35dda6e560367f51eb0d77c61",
+    "semantic_hash": ""
+  },
+  "src/components/workout/ImportPreviewDialog.tsx": {
+    "mtime": 1785417761.4156501,
+    "ast_hash": "7c7b527208c1cec577aa24d104444816",
+    "semantic_hash": ""
+  },
+  "src/components/workout/ProgramExcelMenu.tsx": {
+    "mtime": 1785417761.6555748,
+    "ast_hash": "7d1f0100a01897ba1759dae97103da66",
+    "semantic_hash": ""
+  },
+  "src/lib/excel/build-workbook.ts": {
+    "mtime": 1785417606.7487614,
+    "ast_hash": "063df3568dd5e684ca65933a3db336d1",
+    "semantic_hash": ""
+  },
+  "src/lib/excel/parse-plan.test.ts": {
+    "mtime": 1785417647.8264308,
+    "ast_hash": "75e372607a2ff1cd4d37697b374bfc9e",
+    "semantic_hash": ""
+  },
+  "src/lib/excel/parse-plan.ts": {
+    "mtime": 1785417626.0194583,
+    "ast_hash": "98f3cdb9be7122f8b7289964e794c7ce",
+    "semantic_hash": ""
+  },
+  "src/lib/excel/read-sheet.ts": {
+    "mtime": 1785417625.4494538,
+    "ast_hash": "b335ee0816fb9cf7b96e253ad2cec2d3",
+    "semantic_hash": ""
+  },
+  "src/lib/excel/schema.ts": {
+    "mtime": 1785417723.7067642,
+    "ast_hash": "115d18c6a4a9a5fca378d71d3df0c6e1",
+    "semantic_hash": ""
+  }
+}

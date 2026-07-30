@@ -100,7 +100,7 @@ export default function ExerciseNameAutocomplete({
       {showList && (
         <ul
           role="listbox"
-          className="absolute left-0 right-0 top-full z-20 mt-1 max-h-48 overflow-y-auto rounded-xl border border-white/10 bg-[#1a1a1a] py-1 shadow-lg ring-1 ring-white/8"
+          className="absolute left-0 right-0 top-full z-20 mt-1 max-h-48 overflow-y-auto rounded-xl border border-line bg-card py-1 shadow-lg ring-1 ring-line-subtle"
         >
           {filtered.map((suggestion, index) => (
             <li key={suggestion.name} role="option" aria-selected={index === safeHighlightIndex}>
@@ -116,7 +116,7 @@ export default function ExerciseNameAutocomplete({
                 )}
               >
                 <span className="truncate font-medium">{suggestion.name}</span>
-                <span className="shrink-0 text-[10px] text-muted-foreground">
+                <span className="shrink-0 text-[11px] text-muted-foreground">
                   {suggestion.sessionCount}{' '}
                   {suggestion.sessionCount === 1 ? 'kerta' : 'kertaa'}
                   {' · '}

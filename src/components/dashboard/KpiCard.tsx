@@ -26,7 +26,7 @@ export default function KpiCard({
     <div
       className={cn(
         'glass-panel rounded-2xl p-5 transition-all duration-300',
-        'hover:border-white/15 hover:shadow-neon-sm',
+        'hover:border-line hover:shadow-neon-sm',
         'relative overflow-hidden group',
         className,
       )}
@@ -57,8 +57,8 @@ export default function KpiCard({
             <p
               className={cn(
                 'mt-1.5 text-xs font-medium',
-                trend === 'up' && 'text-primary',
-                trend === 'down' && 'text-destructive',
+                trend === 'up' && 'text-positive',
+                trend === 'down' && 'text-critical',
                 trend === 'neutral' && 'text-muted-foreground',
               )}
             >

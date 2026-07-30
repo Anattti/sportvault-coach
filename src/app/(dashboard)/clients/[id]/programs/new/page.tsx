@@ -4,10 +4,13 @@ import { fetchClientSessionSummaries } from '@/lib/sessions/queries';
 
 export default async function NewClientProgramPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ import?: string }>;
 }) {
   const { id: clientId } = await params;
+  const { import: importFlag } = await searchParams;
   const supabase = await createServerSupabaseClient();
   const {
     data: { user },
@@ -26,6 +29,7 @@ export default async function NewClientProgramPage({
       sessionSummaries={sessionSummaries}
       returnPath={`/clients/${clientId}/programs`}
       title="Luo treeni asiakkaalle"
+      autoOpenImport={importFlag === '1'}
     />
   );
 }

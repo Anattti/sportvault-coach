@@ -20,6 +20,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import CreateWorkoutSidebar from '@/components/workout/CreateWorkoutSidebar';
+import CycleWeeksInput from '@/components/workout/CycleWeeksInput';
 import { cn } from '@/lib/utils';
 
 export const WORKOUT_TYPES = [
@@ -101,18 +102,7 @@ export default function ProgramSettingsStrip({
           </SelectContent>
         </Select>
 
-        <Select value={String(cycleWeeks)} onValueChange={(v) => v && setCycleWeeks(parseInt(v))}>
-          <SelectTrigger className="h-9 w-[130px] rounded-xl border-white/10 bg-black/20">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="glass-panel border-white/10">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((num) => (
-              <SelectItem key={num} value={String(num)} className="cursor-pointer">
-                {num === 1 ? '1 viikko' : `${num} vko`}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <CycleWeeksInput value={cycleWeeks} onChange={setCycleWeeks} />
 
         <Select value={String(deloadCycle)} onValueChange={(v) => v && setDeloadCycle(parseInt(v))}>
           <SelectTrigger className="h-9 w-[150px] rounded-xl border-white/10 bg-black/20">

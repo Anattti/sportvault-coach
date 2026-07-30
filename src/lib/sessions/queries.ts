@@ -13,6 +13,7 @@ import {
   formatSessionSummaries,
   normalizeAthleteNote,
 } from '@/lib/sessions/format';
+import { resolveDisplaySetIndex } from '@/lib/sessions/workout-history';
 
 type SupabaseClient = Awaited<
   ReturnType<typeof import('@/lib/supabase/server').createServerSupabaseClient>
@@ -217,17 +218,21 @@ export async function fetchSessionDetail(
       heartRateAvg: ex.heart_rate_avg,
       heartRateMax: ex.heart_rate_max,
       coachNote: null,
-      sets: [...(ex.session_sets ?? [])]
-        .sort((a: SetRow, b: SetRow) => (a.set_index as number) - (b.set_index as number))
-        .map((set: SetRow, setIndex) => ({
+      sets: (() => {
+        const sortedSets = [...(ex.session_sets ?? [])].sort(
+          (a: SetRow, b: SetRow) => (a.set_index as number) - (b.set_index as number),
+        );
+        return sortedSets.map((set: SetRow, setIndex) => ({
           setIndex: set.set_index ?? setIndex,
+          displaySetIndex: resolveDisplaySetIndex(sortedSets, setIndex),
           weightUsed: set.weight_used,
           repsCompleted: set.reps_completed,
           rpe: set.rpe,
           restTimeTaken: set.rest_time_taken,
           notes: normalizeAthleteNote(set.notes),
           completedAt: set.completed_at,
-        })),
+        }));
+      })(),
     })),
     coachNote: noteResult.data?.content || null,
   };

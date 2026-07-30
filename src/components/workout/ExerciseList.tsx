@@ -54,6 +54,36 @@ function buildDefaultCollapsedWeeks(cycleWeeks: number, activeCycleWeek: number)
   return collapsed;
 }
 
+function pruneCollapsedWeeks(collapsed: Set<number>, cycleWeeks: number): Set<number> {
+  const next = new Set(collapsed);
+  for (const week of next) {
+    if (week > cycleWeeks) next.delete(week);
+  }
+  return next;
+}
+
+function adjustCollapsedForCycleLength(
+  collapsed: Set<number>,
+  prevWeeks: number,
+  cycleWeeks: number,
+  activeCycleWeek: number,
+): Set<number> {
+  if (cycleWeeks < prevWeeks) {
+    const next = new Set<number>();
+    for (const week of collapsed) {
+      if (week <= cycleWeeks) next.add(week);
+    }
+    return next;
+  }
+
+  const next = new Set(collapsed);
+  for (let week = prevWeeks + 1; week <= cycleWeeks; week++) {
+    next.add(week);
+  }
+  next.delete(activeCycleWeek);
+  return next;
+}
+
 export default function ExerciseList({
   exercises,
   setExercises,
@@ -67,62 +97,70 @@ export default function ExerciseList({
   onApplySetsToExercise,
   onFetchSetsForSuggestion,
 }: Props) {
-  const [collapsedWeeks, setCollapsedWeeks] = useState<Set<number>>(() =>
-    buildDefaultCollapsedWeeks(cycleWeeks, activeCycleWeek),
-  );
+  const [collapsedByExercise, setCollapsedByExercise] = useState<Record<string, Set<number>>>({});
   const prevCycleWeeksRef = useRef(cycleWeeks);
 
-  const effectiveCollapsedWeeks = (() => {
-    if (weekViewMode === 'focused') return collapsedWeeks;
-    const next = new Set(collapsedWeeks);
-    next.delete(activeCycleWeek);
-    for (const week of next) {
-      if (week > cycleWeeks) next.delete(week);
-    }
-    return next;
-  })();
+  const getCollapsedWeeksForExercise = (exerciseId: string): Set<number> => {
+    const base =
+      collapsedByExercise[exerciseId] ?? buildDefaultCollapsedWeeks(cycleWeeks, activeCycleWeek);
+    if (weekViewMode === 'focused') return base;
+    return pruneCollapsedWeeks(base, cycleWeeks);
+  };
 
   useEffect(() => {
     const prevWeeks = prevCycleWeeksRef.current;
     if (cycleWeeks === prevWeeks) return;
 
-    if (cycleWeeks < prevWeeks) {
-      setCollapsedWeeks((prev) => {
-        const next = new Set<number>();
-        for (const week of prev) {
-          if (week <= cycleWeeks) next.add(week);
-        }
-        return next;
-      });
-    } else {
-      setCollapsedWeeks((prev) => {
-        const next = new Set(prev);
-        for (let week = prevWeeks + 1; week <= cycleWeeks; week++) {
-          next.add(week);
-        }
-        next.delete(activeCycleWeek);
-        return next;
-      });
-    }
+    setCollapsedByExercise((prev) => {
+      const next: Record<string, Set<number>> = {};
+      for (const [exerciseId, collapsed] of Object.entries(prev)) {
+        next[exerciseId] = adjustCollapsedForCycleLength(
+          collapsed,
+          prevWeeks,
+          cycleWeeks,
+          activeCycleWeek,
+        );
+      }
+      return next;
+    });
 
     prevCycleWeeksRef.current = cycleWeeks;
   }, [cycleWeeks, activeCycleWeek]);
 
-  const toggleWeek = (week: number) => {
-    setCollapsedWeeks((prev) => {
-      const next = new Set(prev);
-      if (next.has(week)) {
-        next.delete(week);
+  const toggleWeek = (exerciseId: string, week: number) => {
+    setCollapsedByExercise((prev) => {
+      const current = new Set(
+        prev[exerciseId] ?? buildDefaultCollapsedWeeks(cycleWeeks, activeCycleWeek),
+      );
+      if (current.has(week)) {
+        current.delete(week);
       } else {
-        next.add(week);
+        current.add(week);
+      }
+      return { ...prev, [exerciseId]: current };
+    });
+  };
+
+  const expandAllWeeks = () => {
+    setCollapsedByExercise(() => {
+      const next: Record<string, Set<number>> = {};
+      for (const exercise of exercises) {
+        next[exercise.id] = new Set();
       }
       return next;
     });
   };
 
-  const expandAllWeeks = () => setCollapsedWeeks(new Set());
-  const collapseAllWeeks = () =>
-    setCollapsedWeeks(new Set(Array.from({ length: cycleWeeks }, (_, index) => index + 1)));
+  const collapseAllWeeks = () => {
+    const allWeeks = new Set(Array.from({ length: cycleWeeks }, (_, index) => index + 1));
+    setCollapsedByExercise(() => {
+      const next: Record<string, Set<number>> = {};
+      for (const exercise of exercises) {
+        next[exercise.id] = new Set(allWeeks);
+      }
+      return next;
+    });
+  };
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -267,9 +305,9 @@ export default function ExerciseList({
                 programmedDeloads={programmedDeloads}
                 activeCycleWeek={activeCycleWeek}
                 weekViewMode={weekViewMode}
-                collapsedWeeks={effectiveCollapsedWeeks}
+                collapsedWeeks={getCollapsedWeeksForExercise(exercise.id)}
                 completedWeekCounts={completedWeekCounts}
-                onToggleWeek={toggleWeek}
+                onToggleWeek={(week) => toggleWeek(exercise.id, week)}
                 updateExercise={updateExercise}
                 removeExercise={removeExercise}
                 updateSetBlock={updateSetBlock}

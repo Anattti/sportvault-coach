@@ -11,6 +11,11 @@ import {
   YAxis,
 } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  chartColors,
+  chartTooltipStyle,
+  chartTickStyle,
+} from '@/lib/charts/theme';
 import { LoadMetrics } from '@/types';
 import { AlertTriangle } from 'lucide-react';
 
@@ -28,7 +33,7 @@ export default function LoadCharts({ load }: LoadChartsProps) {
 
   return (
     <div className="space-y-6">
-      <Card className="glass-panel border-white/8">
+      <Card className="glass-panel border-line-subtle">
         <CardHeader>
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -40,7 +45,7 @@ export default function LoadCharts({ load }: LoadChartsProps) {
                 <p className="text-xs text-muted-foreground uppercase tracking-wider">ACWR</p>
                 <p
                   className={`text-2xl font-bold tabular-nums ${
-                    load.acwrWarning ? 'text-destructive' : 'text-foreground'
+                    load.acwrWarning ? 'text-critical' : 'text-foreground'
                   }`}
                 >
                   {load.acwr}
@@ -51,7 +56,7 @@ export default function LoadCharts({ load }: LoadChartsProps) {
         </CardHeader>
         <CardContent>
           {load.acwrWarning && (
-            <div className="mb-4 flex items-center gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive ring-1 ring-destructive/20">
+            <div className="mb-4 flex items-center gap-2 rounded-lg bg-critical/10 px-3 py-2 text-sm text-critical ring-1 ring-critical/20">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               Kuormitus korkea (ACWR &gt; 1,5) — tarkista palautuminen ja RPE.
             </div>
@@ -59,39 +64,33 @@ export default function LoadCharts({ load }: LoadChartsProps) {
           <div className="h-[280px] w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <ComposedChart data={combinedData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.08)" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartColors.grid} />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 12 }}
+                  tick={{ ...chartTickStyle, fontSize: 12 }}
                 />
                 <YAxis
                   yAxisId="volume"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 12 }}
+                  tick={{ ...chartTickStyle, fontSize: 12 }}
                 />
                 <YAxis
                   yAxisId="sessions"
                   orientation="right"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 12 }}
+                  tick={{ ...chartTickStyle, fontSize: 12 }}
                   allowDecimals={false}
                 />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#121212',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    borderRadius: '8px',
-                  }}
-                />
+                <Tooltip contentStyle={chartTooltipStyle} />
                 <Bar
                   yAxisId="volume"
                   dataKey="volume"
                   name="Volyymi (kg)"
-                  fill="rgba(0,255,65,0.6)"
+                  fill="color-mix(in srgb, var(--positive) 60%, transparent)"
                   radius={[4, 4, 0, 0]}
                 />
                 <Line
@@ -99,9 +98,9 @@ export default function LoadCharts({ load }: LoadChartsProps) {
                   type="monotone"
                   dataKey="sessions"
                   name="Treenit"
-                  stroke="#ffffff"
+                  stroke={chartColors.foreground}
                   strokeWidth={2}
-                  dot={{ fill: '#ffffff', r: 3 }}
+                  dot={{ fill: chartColors.foreground, r: 3 }}
                 />
               </ComposedChart>
             </ResponsiveContainer>

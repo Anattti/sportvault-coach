@@ -61,7 +61,7 @@ export default function NotificationBell({ notifications }: NotificationBellProp
       >
         <Bell className="h-[18px] w-[18px]" />
         {count > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground shadow-neon-sm">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-bold text-primary-foreground shadow-neon-sm">
             {count > 9 ? '9+' : count}
           </span>
         )}
@@ -72,7 +72,7 @@ export default function NotificationBell({ notifications }: NotificationBellProp
 
       <PopoverContent
         align="end"
-        className="w-80 p-0 bg-[#121212] border-white/10 shadow-xl shadow-black/50"
+        className="w-80 p-0 bg-elevated border-white/10 shadow-xl shadow-black/50"
         sideOffset={8}
       >
         <div className="flex items-center justify-between border-b border-white/8 px-4 py-3">
@@ -105,13 +105,13 @@ export default function NotificationBell({ notifications }: NotificationBellProp
               <p className="text-sm text-muted-foreground">Kaikki ajan tasalla</p>
             </div>
           ) : (
-            <ul className="divide-y divide-white/6">
+            <ul className="divide-y divide-line-subtle">
               {notifications.map((n) => (
                 <li key={n.id}>
                   <Link
                     href={`/clients/${n.clientId}/sessions/${n.id}`}
                     onClick={handleNotificationClick}
-                    className="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-white/[0.04]"
+                    className="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-surface-2"
                   >
                     <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 ring-1 ring-primary/20">
                       <Dumbbell className="h-3.5 w-3.5 text-primary" />

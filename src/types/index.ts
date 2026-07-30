@@ -318,6 +318,7 @@ export interface SessionExerciseDetail {
 
 export interface SessionSetDetail {
   setIndex: number;
+  displaySetIndex: number;
   weightUsed: number | null;
   repsCompleted: number | null;
   rpe: number | null;

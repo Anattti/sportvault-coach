@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CoachClient } from '@/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
+import { StatusChip } from '@/components/ui/status-chip';
 import { Input } from '@/components/ui/input';
 import { Search, User, Users, MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -28,13 +28,13 @@ export default function ClientList({ clients }: { clients: CoachClient[] }) {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'active':
-        return <Badge className="bg-primary/20 text-primary border-primary/50">Aktiivinen</Badge>;
+        return <StatusChip variant="positive">Aktiivinen</StatusChip>;
       case 'pending':
-        return <Badge variant="outline" className="text-muted-foreground">Odottaa</Badge>;
+        return <StatusChip variant="neutral">Odottaa</StatusChip>;
       case 'paused':
-        return <Badge variant="secondary" className="bg-yellow-500/20 text-yellow-500 border-yellow-500/50">Tauolla</Badge>;
+        return <StatusChip variant="caution">Tauolla</StatusChip>;
       default:
-        return <Badge variant="secondary">Ei aktiivinen</Badge>;
+        return <StatusChip variant="neutral">Ei aktiivinen</StatusChip>;
     }
   };
 

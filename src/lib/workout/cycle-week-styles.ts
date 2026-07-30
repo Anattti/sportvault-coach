@@ -5,50 +5,51 @@ export interface CycleWeekStyle {
   ring: string;
 }
 
+/** Info-intensiteettiportaat jakson viikoille (ei eri hue-arvoja). */
 const WEEK_PALETTE: CycleWeekStyle[] = [
   {
-    border: 'border-sky-400/35',
-    text: 'text-sky-400',
-    accent: 'bg-sky-400',
-    ring: 'ring-sky-400/30',
+    border: 'border-info/40',
+    text: 'text-info',
+    accent: 'bg-info',
+    ring: 'ring-info/30',
   },
   {
-    border: 'border-purple-400/35',
-    text: 'text-purple-400',
-    accent: 'bg-purple-400',
-    ring: 'ring-purple-400/30',
+    border: 'border-info/35',
+    text: 'text-info/90',
+    accent: 'bg-info/90',
+    ring: 'ring-info/28',
   },
   {
-    border: 'border-emerald-400/35',
-    text: 'text-emerald-400',
-    accent: 'bg-emerald-400',
-    ring: 'ring-emerald-400/30',
+    border: 'border-info/30',
+    text: 'text-info/80',
+    accent: 'bg-info/80',
+    ring: 'ring-info/25',
   },
   {
-    border: 'border-pink-400/35',
-    text: 'text-pink-400',
-    accent: 'bg-pink-400',
-    ring: 'ring-pink-400/30',
+    border: 'border-info/45',
+    text: 'text-info',
+    accent: 'bg-info',
+    ring: 'ring-info/35',
   },
   {
-    border: 'border-orange-400/35',
-    text: 'text-orange-400',
-    accent: 'bg-orange-400',
-    ring: 'ring-orange-400/30',
+    border: 'border-info/35',
+    text: 'text-info/85',
+    accent: 'bg-info/85',
+    ring: 'ring-info/28',
   },
   {
-    border: 'border-teal-400/35',
-    text: 'text-teal-400',
-    accent: 'bg-teal-400',
-    ring: 'ring-teal-400/30',
+    border: 'border-info/30',
+    text: 'text-info/75',
+    accent: 'bg-info/75',
+    ring: 'ring-info/22',
   },
 ];
 
 const DELOAD_STYLE: CycleWeekStyle = {
-  border: 'border-orange-500/40',
-  text: 'text-orange-400',
-  accent: 'bg-orange-500',
-  ring: 'ring-orange-500/30',
+  border: 'border-warning/40',
+  text: 'text-warning',
+  accent: 'bg-warning',
+  ring: 'ring-warning/30',
 };
 
 export function getCycleWeekStyle(week: number, isDeload: boolean): CycleWeekStyle {

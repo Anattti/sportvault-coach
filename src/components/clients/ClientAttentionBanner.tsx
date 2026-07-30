@@ -1,65 +1,15 @@
 import Link from 'next/link';
 import { formatDistanceToNow } from 'date-fns';
 import { fi } from 'date-fns/locale';
-import {
-  AlertTriangle,
-  ClipboardList,
-  Flame,
-  RotateCcw,
-  TrendingUp,
-} from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { ClientAttentionAlert } from '@/lib/clients/attention';
+import { ATTENTION_REASON_CONFIG } from '@/lib/attention-styles';
 import { cn } from '@/lib/utils';
 
 interface ClientAttentionBannerProps {
   alerts: ClientAttentionAlert[];
   clientId: string;
 }
-
-const reasonConfig = {
-  inactive: {
-    label: 'Ei treeniä 7+ pv',
-    icon: AlertTriangle,
-    color: 'text-amber-400',
-    dot: 'bg-amber-400',
-  },
-  no_sessions: {
-    label: 'Ei treenihistoriaa',
-    icon: AlertTriangle,
-    color: 'text-orange-400',
-    dot: 'bg-orange-400',
-  },
-  pending: {
-    label: 'Odottaa hyväksyntää',
-    icon: AlertTriangle,
-    color: 'text-muted-foreground',
-    dot: 'bg-muted-foreground',
-  },
-  high_rpe: {
-    label: 'Korkea RPE',
-    icon: Flame,
-    color: 'text-red-400',
-    dot: 'bg-red-400',
-  },
-  volume_spike: {
-    label: 'Volyymipiikki',
-    icon: TrendingUp,
-    color: 'text-amber-400',
-    dot: 'bg-amber-400',
-  },
-  no_program: {
-    label: 'Ei ohjelmaa',
-    icon: ClipboardList,
-    color: 'text-blue-400',
-    dot: 'bg-blue-400',
-  },
-  program_stuck: {
-    label: 'Ohjelma jumissa',
-    icon: RotateCcw,
-    color: 'text-purple-400',
-    dot: 'bg-purple-400',
-  },
-} as const;
 
 function getDetailText(alert: ClientAttentionAlert): string {
   if (alert.detail) return alert.detail;
@@ -93,12 +43,12 @@ export default function ClientAttentionBanner({
   if (alerts.length === 0) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-amber-500/20 bg-amber-500/[0.04] px-4 py-3 ring-1 ring-amber-500/10">
-      <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-amber-500/10 blur-2xl" />
+    <div className="relative overflow-hidden rounded-xl border border-caution/20 bg-caution/[0.04] px-4 py-3 ring-1 ring-caution/10">
+      <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-caution/10 blur-2xl" />
 
       <div className="relative flex items-start gap-3">
-        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 ring-1 ring-amber-500/25">
-          <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
+        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-caution/15 ring-1 ring-caution/25">
+          <AlertTriangle className="h-3.5 w-3.5 text-caution" />
         </div>
 
         <div className="min-w-0 flex-1">
@@ -109,7 +59,7 @@ export default function ClientAttentionBanner({
           </p>
           <ul className="mt-2 space-y-2">
             {alerts.map((alert) => {
-              const config = reasonConfig[alert.reason];
+              const config = ATTENTION_REASON_CONFIG[alert.reason];
               const Icon = config.icon;
               const detail = getDetailText(alert);
               const href =
@@ -122,13 +72,13 @@ export default function ClientAttentionBanner({
                   <span
                     className={cn(
                       'mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full',
-                      config.dot,
+                      config.dotClass,
                     )}
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <Icon className={cn('h-3.5 w-3.5 shrink-0', config.color)} />
-                      <span className={cn('font-medium', config.color)}>
+                      <Icon className={cn('h-3.5 w-3.5 shrink-0', config.textClass)} />
+                      <span className={cn('font-medium', config.textClass)}>
                         {config.label}
                       </span>
                     </div>

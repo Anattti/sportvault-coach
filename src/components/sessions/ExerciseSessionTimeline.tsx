@@ -39,7 +39,7 @@ export default function ExerciseSessionTimeline({
           {data.sessions.length}{' '}
           {data.sessions.length === 1 ? 'treeni' : 'treeniä'}
           {data.bestE1rm != null && (
-            <span className="text-primary/80"> · Ennätys {data.bestE1rm} kg</span>
+            <span className="text-positive/80"> · Ennätys {data.bestE1rm} kg</span>
           )}
         </p>
       </div>
@@ -56,10 +56,10 @@ export default function ExerciseSessionTimeline({
             key={session.sessionId}
             className={cn(
               'overflow-hidden',
-              embedded ? 'rounded-xl ring-1 ring-white/8' : 'glass-panel rounded-2xl',
+              embedded ? 'rounded-xl ring-1 ring-line-subtle' : 'glass-panel rounded-2xl',
             )}
           >
-            <div className="border-b border-white/8 bg-white/[0.02] px-3 py-2.5">
+            <div className="border-b border-line-subtle bg-surface-1 px-3 py-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Link
@@ -77,7 +77,6 @@ export default function ExerciseSessionTimeline({
                   <SessionCycleBadge
                     cycleWeek={session.cycleWeek}
                     cycleWeeks={session.cycleWeeks}
-                    className="text-[9px]"
                   />
                 )}
                 <SessionNoteIcons
@@ -85,7 +84,7 @@ export default function ExerciseSessionTimeline({
                   hasCoachNote={session.hasCoachNote}
                 />
                 {isBestSession && (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-positive/10 px-1.5 py-0.5 text-[11px] font-semibold text-positive">
                     <Trophy className="h-3 w-3" />
                     Ennätys
                   </span>
@@ -109,7 +108,7 @@ export default function ExerciseSessionTimeline({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[420px] text-xs">
                 <thead>
-                  <tr className="border-b border-white/8 text-left text-[10px] uppercase tracking-wider text-muted-foreground">
+                  <tr className="border-b border-line-subtle text-left text-[11px] uppercase tracking-wider text-muted-strong">
                     <th className="px-3 py-2 font-medium">Sarja</th>
                     <th className="px-2 py-2 font-medium">Paino</th>
                     <th className="px-2 py-2 font-medium">Toistot</th>
@@ -126,16 +125,16 @@ export default function ExerciseSessionTimeline({
                       <tr
                         key={`${session.sessionId}-${index}`}
                         className={cn(
-                          'border-b border-white/5',
-                          isBestSet && 'bg-primary/[0.04]',
+                          'border-b border-line-subtle',
+                          isBestSet && 'bg-positive/10',
                         )}
                       >
                         <td className="px-3 py-2">
                           <div className="flex items-center gap-1.5">
-                            <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-white/[0.04] text-[10px] font-semibold tabular-nums ring-1 ring-white/8">
+                            <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-surface-2 text-[11px] font-semibold tabular-nums ring-1 ring-line-subtle">
                               {set.displaySetIndex}
                             </span>
-                            <CheckCircle2 className="h-3 w-3 text-primary/70" />
+                            <CheckCircle2 className="h-3 w-3 text-positive/70" />
                           </div>
                         </td>
                         <td className="px-2 py-2 font-semibold tabular-nums">
@@ -145,12 +144,12 @@ export default function ExerciseSessionTimeline({
                           {set.repsCompleted != null ? set.repsCompleted : '—'}
                         </td>
                         <td className="px-2 py-2">
-                          {set.rpe != null ? <RpeBadge rpe={set.rpe} size="md" /> : '—'}
+                          {set.rpe != null ? <RpeBadge rpe={set.rpe} size="sm" /> : '—'}
                         </td>
                         <td
                           className={cn(
                             'px-3 py-2 tabular-nums',
-                            isBestSet ? 'font-semibold text-primary' : 'text-muted-foreground',
+                            isBestSet ? 'font-semibold text-positive' : 'text-muted-foreground',
                           )}
                         >
                           {set.e1rm != null ? `${set.e1rm} kg` : '—'}

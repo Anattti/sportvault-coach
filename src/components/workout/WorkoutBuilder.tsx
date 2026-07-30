@@ -11,10 +11,13 @@ import {
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import {
+  AddWeekMode,
   ApplyExerciseFromHistoryPayload,
   ApplyWorkoutFromHistoryPayload,
   ExerciseData,
   ExerciseNameSuggestion,
+  ProgramSnapshot,
+  ReplaceProgramPayload,
   SetBlock,
   TargetType,
   WeekViewMode,
@@ -24,7 +27,14 @@ import {
   fetchCoachExerciseNameOptions,
   fetchLatestPlannedSets,
 } from '@/lib/workouts/exercise-suggestions';
-import { buildSetBlocksForExercise } from '@/lib/workouts/set-blocks';
+import {
+  appendWeekToExercises,
+  buildSetBlocksForExercise,
+  fillMissingWeeks,
+  hasDataBeyondWeek,
+  MAX_CYCLE_WEEKS,
+  trimExercisesToWeeks,
+} from '@/lib/workouts/set-blocks';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, Save, Loader2, Plus } from 'lucide-react';
 import ProgramSettingsStrip from '@/components/workout/ProgramSettingsStrip';
@@ -52,6 +62,8 @@ export interface WorkoutBuilderHandle {
   applyExerciseFromHistory: (payload: ApplyExerciseFromHistoryPayload) => void;
   applyWorkoutFromHistory: (payload: ApplyWorkoutFromHistoryPayload) => void;
   getExerciseNames: () => string[];
+  getProgramSnapshot: () => ProgramSnapshot;
+  replaceProgram: (payload: ReplaceProgramPayload) => void;
 }
 
 function isValidUuid(id: string): boolean {
@@ -241,21 +253,53 @@ const WorkoutBuilder = forwardRef<WorkoutBuilderHandle, WorkoutBuilderProps>(
 
     const updateCycleWeeks = useCallback(
       (newWeeks: number) => {
-        setExercises((prev) =>
-          prev.map((ex) => ({
-            ...ex,
-            setBlocks: ex.setBlocks
-              .map((s) => (!s.cycleWeek ? { ...s, cycleWeek: 1 } : s))
-              .filter((s) => (s.cycleWeek ?? 1) <= newWeeks),
-          })),
-        );
+        const clamped = Math.max(1, Math.min(MAX_CYCLE_WEEKS, Math.floor(newWeeks)));
+        if (clamped === cycleWeeks) return;
 
-        setCycleWeeks(newWeeks);
-        if (activeCycleWeek > newWeeks) {
-          setActiveCycleWeek(newWeeks);
+        if (clamped < cycleWeeks) {
+          if (hasDataBeyondWeek(exercises, clamped)) {
+            const confirmed = window.confirm(
+              `Viikkojen ${clamped + 1}–${cycleWeeks} sarjat poistetaan. Jatketaanko?`,
+            );
+            if (!confirmed) return;
+          }
+
+          setExercises((prev) => trimExercisesToWeeks(prev, clamped));
+          setProgrammedDeloads((prev) => prev.filter((w) => w <= clamped));
+          setCycleWeeks(clamped);
+          if (activeCycleWeek > clamped) {
+            setActiveCycleWeek(clamped);
+          }
+          return;
         }
+
+        setExercises((prev) => fillMissingWeeks(prev, clamped, 'copy'));
+        setCycleWeeks(clamped);
       },
-      [activeCycleWeek],
+      [activeCycleWeek, cycleWeeks, exercises],
+    );
+
+    const addCycleWeek = useCallback(
+      (mode: AddWeekMode) => {
+        const nextWeek = cycleWeeks + 1;
+        if (nextWeek > MAX_CYCLE_WEEKS) {
+          toast(`Enintään ${MAX_CYCLE_WEEKS} viikkoa (2 vuotta)`, 'error');
+          return;
+        }
+
+        setExercises((prev) =>
+          appendWeekToExercises(prev, cycleWeeks, nextWeek, mode),
+        );
+        setCycleWeeks(nextWeek);
+        setActiveCycleWeek(nextWeek);
+        toast(
+          mode === 'copy'
+            ? `Viikko ${nextWeek} lisätty (kopioitu viikosta ${cycleWeeks})`
+            : `Viikko ${nextWeek} lisätty (tyhjä)`,
+          'success',
+        );
+      },
+      [cycleWeeks, toast],
     );
 
     const addManualExercise = useCallback(() => {
@@ -324,6 +368,55 @@ const WorkoutBuilder = forwardRef<WorkoutBuilderHandle, WorkoutBuilderProps>(
         );
       },
       [cycleWeeks, activeCycleWeek, toast],
+    );
+
+    const getProgramSnapshot = useCallback((): ProgramSnapshot => {
+      return {
+        programName,
+        workoutType,
+        notes,
+        cycleWeeks,
+        deloadCycle,
+        programmedDeloads,
+        exercises,
+      };
+    }, [
+      programName,
+      workoutType,
+      notes,
+      cycleWeeks,
+      deloadCycle,
+      programmedDeloads,
+      exercises,
+    ]);
+
+    const replaceProgram = useCallback(
+      (payload: ReplaceProgramPayload) => {
+        const weeks = Math.max(
+          1,
+          Math.min(MAX_CYCLE_WEEKS, Math.floor(payload.cycleWeeks) || 1),
+        );
+        const filled = fillMissingWeeks(payload.exercises, weeks, 'empty');
+
+        setExercises(filled);
+        setCycleWeeks(weeks);
+        setActiveCycleWeek(1);
+        setProgrammedDeloads(
+          (payload.programmedDeloads ?? []).filter((w) => w >= 1 && w <= weeks),
+        );
+        if (payload.programName != null && payload.programName.trim()) {
+          setProgramName(payload.programName);
+        }
+        if (payload.workoutType != null && payload.workoutType.trim()) {
+          setWorkoutType(payload.workoutType);
+        }
+        if (payload.notes != null) {
+          setNotes(payload.notes);
+        }
+        setValidationErrors([]);
+        toast('Ohjelma korvattu tuodulla tiedostolla', 'success');
+      },
+      [toast],
     );
 
     const applySetsToExercise = useCallback(
@@ -527,8 +620,18 @@ const WorkoutBuilder = forwardRef<WorkoutBuilderHandle, WorkoutBuilderProps>(
         applyWorkoutFromHistory,
         getExerciseNames: () =>
           exercises.map((ex) => ex.name.trim()).filter(Boolean),
+        getProgramSnapshot,
+        replaceProgram,
       }),
-      [handleSave, addManualExercise, applyExerciseFromHistory, applyWorkoutFromHistory, exercises],
+      [
+        handleSave,
+        addManualExercise,
+        applyExerciseFromHistory,
+        applyWorkoutFromHistory,
+        exercises,
+        getProgramSnapshot,
+        replaceProgram,
+      ],
     );
 
     if (initialLoading) {
@@ -578,6 +681,7 @@ const WorkoutBuilder = forwardRef<WorkoutBuilderHandle, WorkoutBuilderProps>(
           setSyncSetsAcrossWeeks={setSyncSetsAcrossWeeks}
           completedWeekCounts={completedWeekCounts}
           onCopyWeek={copyWeek}
+          onAddWeek={addCycleWeek}
         />
 
         <ExerciseList

@@ -10,6 +10,7 @@ import WorkoutBuilder, {
 import PlanningHistoryPanel, {
   PlanningHistoryNavState,
 } from '@/components/workout/PlanningHistoryPanel';
+import ProgramExcelMenu from '@/components/workout/ProgramExcelMenu';
 import ResizableHistoryAside from '@/components/workout/ResizableHistoryAside';
 import { CoachClientOption } from '@/lib/coach/clients';
 import { fetchClientSessionSummaries } from '@/lib/sessions/queries';
@@ -19,6 +20,8 @@ import {
   ApplyExerciseFromHistoryPayload,
   ApplyWorkoutFromHistoryPayload,
   ExerciseData,
+  ProgramSnapshot,
+  ReplaceProgramPayload,
 } from '@/lib/types/workout';
 import { SessionSummary, WorkoutHistoryData } from '@/types';
 import { Button } from '@/components/ui/button';
@@ -63,6 +66,7 @@ export interface WorkoutPlannerProps extends WorkoutBuilderProps {
   workoutHistory?: WorkoutHistoryData | null;
   clientId?: string;
   clients?: CoachClientOption[];
+  autoOpenImport?: boolean;
 }
 
 export default function WorkoutPlanner({
@@ -74,6 +78,7 @@ export default function WorkoutPlanner({
   returnPath,
   workoutId,
   coachId,
+  autoOpenImport: autoOpenImportProp = false,
   ...builderProps
 }: WorkoutPlannerProps) {
   const router = useRouter();
@@ -86,6 +91,7 @@ export default function WorkoutPlanner({
   const [historyPinned, setHistoryPinned] = useState(false);
   const [isLargeScreen, setIsLargeScreen] = useState(false);
   const [suggestedExerciseNames, setSuggestedExerciseNames] = useState<string[]>([]);
+  const [autoOpenImport, setAutoOpenImport] = useState(autoOpenImportProp);
 
   const isPickerMode = clients !== undefined;
 
@@ -181,6 +187,29 @@ export default function WorkoutPlanner({
     return () => media.removeEventListener('change', sync);
   }, []);
 
+  useEffect(() => {
+    if (autoOpenImportProp) {
+      setAutoOpenImport(true);
+    }
+  }, [autoOpenImportProp]);
+
+  const handleAutoOpenHandled = useCallback(() => {
+    setAutoOpenImport(false);
+    if (typeof window !== 'undefined' && window.location.search.includes('import=')) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('import');
+      router.replace(url.pathname + url.search, { scroll: false });
+    }
+  }, [router]);
+
+  const getProgramSnapshot = useCallback((): ProgramSnapshot | null => {
+    return builderRef.current?.getProgramSnapshot() ?? null;
+  }, []);
+
+  const handleReplaceProgram = useCallback((payload: ReplaceProgramPayload) => {
+    builderRef.current?.replaceProgram(payload);
+  }, []);
+
   const showPinnedHistory = mounted && historyPinned && isLargeScreen;
 
   const handleExercisesChange = useCallback((exerciseList: ExerciseData[]) => {
@@ -254,6 +283,14 @@ export default function WorkoutPlanner({
           <Plus className="mr-1.5 h-4 w-4" />
           Liike
         </Button>
+        <ProgramExcelMenu
+          getSnapshot={getProgramSnapshot}
+          onReplace={handleReplaceProgram}
+          workoutId={workoutId}
+          clientId={effectiveClientId ?? undefined}
+          compact
+          className="h-11 w-11 shrink-0"
+        />
         <Button
           type="button"
           variant="outline"
@@ -340,6 +377,15 @@ export default function WorkoutPlanner({
           >
             {historyPinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />}
           </Button>
+
+          <ProgramExcelMenu
+            getSnapshot={getProgramSnapshot}
+            onReplace={handleReplaceProgram}
+            workoutId={workoutId}
+            clientId={effectiveClientId ?? undefined}
+            autoOpenImport={autoOpenImport}
+            onAutoOpenHandled={handleAutoOpenHandled}
+          />
 
           <Button
             onClick={() => builderRef.current?.save()}

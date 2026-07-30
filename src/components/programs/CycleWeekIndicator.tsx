@@ -42,9 +42,9 @@ export default function CycleWeekIndicator({
               <div
                 key={week}
                 className={cn(
-                  'h-[3px] shrink-0 rounded-sm bg-white/10',
+                  'h-[3px] shrink-0 rounded-sm bg-surface-3',
                   segmentWidth,
-                  isFilled && (isDeload ? 'bg-orange-500' : 'bg-cyan-400'),
+                  isFilled && (isDeload ? 'bg-warning' : 'bg-info'),
                 )}
                 aria-hidden="true"
               />
@@ -56,7 +56,7 @@ export default function CycleWeekIndicator({
           <span title="Jakson viikko ei etene">
             <AlertTriangle
               className={cn(
-                'shrink-0 text-purple-400',
+                'shrink-0 text-critical',
                 isCompact ? 'h-3 w-3' : 'h-3.5 w-3.5',
               )}
               aria-label="Jakson viikko ei etene"
@@ -67,8 +67,8 @@ export default function CycleWeekIndicator({
 
       <p
         className={cn(
-          'font-bold uppercase tracking-wide text-white/35 tabular-nums',
-          isCompact ? 'text-[9px]' : 'text-[10px]',
+          'font-bold uppercase tracking-wide text-muted-foreground tabular-nums',
+          'text-[11px]',
         )}
       >
         Viikko {currentWeek}/{totalWeeks}

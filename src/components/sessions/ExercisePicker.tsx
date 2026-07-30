@@ -57,11 +57,11 @@ export default function ExercisePicker({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Hae liikettä..."
-          className="h-9 rounded-xl border-white/10 bg-black/20 pl-9 text-sm"
+          className="h-9 rounded-xl border-line-subtle bg-surface-1 pl-9 text-sm"
         />
       </div>
 
-      <div className="max-h-48 divide-y divide-white/5 overflow-y-auto rounded-xl ring-1 ring-white/8">
+      <div className="max-h-48 divide-y divide-line-subtle overflow-y-auto rounded-xl ring-1 ring-line-subtle">
         {filtered.length === 0 ? (
           <p className="px-3 py-4 text-center text-xs text-muted-foreground">
             Ei tuloksia haulle &quot;{query}&quot;
@@ -78,7 +78,7 @@ export default function ExercisePicker({
                 key={exercise.name}
                 className={cn(
                   'flex w-full items-center gap-1 transition-colors',
-                  isSelected ? 'bg-primary/10' : 'hover:bg-white/[0.04]',
+                  isSelected ? 'bg-primary/10' : 'hover:bg-surface-2',
                 )}
               >
               <button
@@ -86,14 +86,14 @@ export default function ExercisePicker({
                 onClick={() => onSelect(exercise.name)}
                 className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2.5 text-left"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] ring-1 ring-white/8">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-2 ring-1 ring-line-subtle">
                   <Dumbbell className="h-3.5 w-3.5 text-primary" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <p className="truncate text-sm font-medium text-foreground">{exercise.name}</p>
                     {isSuggested && (
-                      <span className="rounded-md bg-primary/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-primary">
+                      <span className="rounded-md bg-info/15 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-info">
                         Ohjelmassa
                       </span>
                     )}

@@ -32,7 +32,7 @@ function AthleteNoteBlock({
   if (compact) {
     return (
       <p className={cn('flex items-start gap-2 text-xs text-muted-foreground', className)}>
-        <MessageSquareText className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
+        <MessageSquareText className="mt-0.5 h-3 w-3 shrink-0 text-info" />
         <span className="italic leading-relaxed">&quot;{text}&quot;</span>
       </p>
     );
@@ -41,12 +41,12 @@ function AthleteNoteBlock({
   return (
     <div
       className={cn(
-        'border-b border-white/8 bg-accent/[0.03] px-5 py-3',
+        'border-b border-line-subtle bg-accent/[0.03] px-5 py-3',
         className,
       )}
     >
-      <p className="mb-1 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-primary">
-        <MessageSquareText className="h-3 w-3 text-primary" />
+      <p className="mb-1 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-info">
+        <MessageSquareText className="h-3 w-3 text-info" />
         Urheilijan muistiinpano
       </p>
       <p className="text-sm italic text-muted-foreground leading-relaxed">
@@ -96,8 +96,8 @@ export default function SessionDetail({
       </div>
 
       {session.notes && (
-        <div className="glass-panel rounded-2xl border-primary/20 bg-primary/[0.03] px-5 py-4">
-          <p className="mb-1 text-xs font-medium uppercase tracking-wider text-primary">
+        <div className="glass-panel rounded-2xl border-info/20 bg-info/[0.03] px-5 py-4">
+          <p className="mb-1 text-xs font-medium uppercase tracking-wider text-info">
             Urheilijan muistiinpano
           </p>
           <p className="text-sm italic text-muted-foreground leading-relaxed">
@@ -124,9 +124,9 @@ export default function SessionDetail({
 
             return (
               <div key={ex.id} className="glass-panel rounded-2xl overflow-hidden">
-                <div className="flex flex-row items-center justify-between border-b border-white/8 px-5 py-3.5">
+                <div className="flex flex-row items-center justify-between border-b border-line-subtle px-5 py-3.5">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.04] text-xs font-bold text-muted-foreground ring-1 ring-white/8">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xs font-bold text-muted-foreground ring-1 ring-line-subtle">
                       {i + 1}
                     </div>
                     <span className="truncate text-base font-semibold">{ex.name}</span>
@@ -138,13 +138,13 @@ export default function SessionDetail({
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     {isPR && (
-                      <Badge className="border-primary/30 bg-primary/15 text-primary">
+                      <Badge className="border-positive/30 bg-positive/15 text-positive">
                         <TrendingUp className="mr-1 h-3 w-3" />
                         Ennätys
                       </Badge>
                     )}
                     {ex.notes && (
-                      <Badge variant="outline" className="border-primary/30 text-primary">
+                      <Badge variant="outline" className="border-info/30 text-info">
                         <MessageSquareText className="mr-1 h-3 w-3" />
                         Muistiinpano
                       </Badge>
@@ -157,7 +157,7 @@ export default function SessionDetail({
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-white/8 text-left text-xs uppercase tracking-wider text-muted-foreground">
+                      <tr className="border-b border-line-subtle text-left text-xs uppercase tracking-wider text-muted-strong">
                         <th className="px-5 py-3 font-medium">Sarja</th>
                         <th className="px-3 py-3 font-medium">Paino</th>
                         <th className="px-3 py-3 font-medium">Toistot</th>
@@ -180,7 +180,7 @@ export default function SessionDetail({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-line-subtle">
                       {ex.sets.map((set, setIdx) => {
                         const setE1RM =
                           set.weightUsed && set.repsCompleted
@@ -189,12 +189,12 @@ export default function SessionDetail({
 
                         return (
                           <Fragment key={setIdx}>
-                            <tr className="transition-colors hover:bg-white/[0.02]">
+                            <tr className="transition-colors hover:bg-surface-1">
                               <td className="px-5 py-3.5">
                                 <div className="flex items-center gap-2">
-                                  <span className="font-medium tabular-nums">{set.setIndex}</span>
+                                  <span className="font-medium tabular-nums">{set.displaySetIndex}</span>
                                   {set.completedAt && (
-                                    <CheckCircle2 className="h-3 w-3 text-primary" />
+                                    <CheckCircle2 className="h-3 w-3 text-positive" />
                                   )}
                                 </div>
                               </td>
@@ -206,7 +206,7 @@ export default function SessionDetail({
                               </td>
                               <td className="px-3 py-3.5">
                                 {set.rpe != null ? (
-                                  <RpeBadge rpe={set.rpe} size="lg" />
+                                  <RpeBadge rpe={set.rpe} size="sm" />
                                 ) : (
                                   '—'
                                 )}
