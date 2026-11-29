@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { Menu, LogOut, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
@@ -21,7 +20,6 @@ import { useEffect, useState } from 'react';
 import { WorkoutNotification } from '@/types';
 
 export default function Topbar({ notifications }: { notifications: WorkoutNotification[] }) {
-  const router = useRouter();
   const supabase = createClient();
   const [email, setEmail] = useState<string | null>(null);
 
@@ -37,7 +35,8 @@ export default function Topbar({ notifications }: { notifications: WorkoutNotifi
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    router.push('/login');
+    // Koko sivun lataus (ei router.push) tyhjentää selaimen tilan, kun käyttäjä vaihtuu.
+    window.location.replace('/login');
   };
 
   return (
