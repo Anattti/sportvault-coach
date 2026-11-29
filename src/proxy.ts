@@ -3,6 +3,11 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getSupabaseAnonKey, getSupabaseUrl } from '@/lib/supabase/env';
 
 export async function proxy(request: NextRequest) {
+  // Julkinen vahvistussivu: ei lue eikä päivitä istuntoa.
+  if (request.nextUrl.pathname === '/email-confirmed') {
+    return NextResponse.next();
+  }
+
   const supabaseUrl = getSupabaseUrl();
   const supabaseAnonKey = getSupabaseAnonKey();
 
