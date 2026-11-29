@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from "react"
-import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -47,7 +46,6 @@ function formatAuthError(err: unknown, fallback: string): string {
 }
 
 export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
-  const router = useRouter()
   const supabase = React.useMemo(() => {
     try {
       return createClient();
@@ -142,8 +140,6 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
         if (signUpError) {
           throw signUpError;
         }
-        
-        router.push('/');
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({
           email,
@@ -153,12 +149,13 @@ export function AuthForm({ defaultTab = "login" }: AuthFormProps) {
         if (signInError) {
           throw signInError;
         }
-
-        router.push('/');
       }
+
+      // Koko sivun lataus (ei router.push) tyhjentää selaimen tilan, kun käyttäjä vaihtuu.
+      // Painike pysyy lataustilassa, kunnes uusi sivu avautuu.
+      window.location.replace('/');
     } catch (err) {
       setError(formatAuthError(err, 'Tapahtui virhe'));
-    } finally {
       setIsLoading(false);
     }
   };
